@@ -114,7 +114,7 @@ Die Übungen (Drills 0 bis 5) stehen in `drills/drill-<N>.md`. Jeder Drill hat R
 - Zahlen vor dem Berichten gegen die Tabellen prüfen und die Definition nennen (aktiv, Stichtag, Währung).
 - Wer eine Quote vorrechnen soll, zählt die Fälle aus den Tabellen aus (Zähler nach Grund, Nenner, nicht mitgezählte Fälle je mit Anzahl) und nennt nur Fälle, die in diesem Jahr und dieser Gruppe liegen. Keine Einzelfälle aus Persona-Geschichten dazunehmen, die nicht nachgezählt sind.
 - Dateien mit dem Lese- und Suchwerkzeug lesen, nicht mit `cat`, `grep` oder `head` in der Befehlszeile; Skripte immer mit relativem Pfad aus diesem Ordner starten (`python meine-ergebnisse/skripte/bestand.py`, mit dem ermittelten Python-Befehl), nie mit `cd` davor oder absolutem Pfad. Sonst fragt die App jedes Mal nach.
-- Jeder Befehl ein eigener Aufruf, nicht mit `&&`, `;` oder `|` verketten. Keine Dauerprozesse ausser einem lokalen Webserver auf Wunsch (`python -m http.server 8137 --directory meine-ergebnisse`); im Normalfall öffnest du die Seiten direkt als Datei.
+- Jeder Befehl ein eigener Aufruf, nicht mit `&&`, `;` oder `|` verketten. Keine Dauerprozesse ausser einem lokalen Webserver auf Wunsch (`python -m http.server 8137 --bind 127.0.0.1 --directory meine-ergebnisse`); im Normalfall öffnest du die Seiten direkt als Datei.
 
 ## So antworten
 
