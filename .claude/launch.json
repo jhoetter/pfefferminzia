@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "autoVerify": false,
+  "configurations": [
+    {
+      "name": "Kommandozentrale",
+      "url": "http://127.0.0.1:3006",
+      "port": 3006,
+      "autoPort": false
+    }
+  ]
+}

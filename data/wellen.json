@@ -1,0 +1,42 @@
+{
+  "1": {
+    "titel": "Drill 6 · Kommandozentrale",
+    "drill": 6
+  },
+  "2": {
+    "titel": "Drill 7 · Leben mit Bestand",
+    "drill": 7
+  },
+  "3": {
+    "titel": "Drill 8 · Leben mit Freigabe",
+    "drill": 8
+  },
+  "4": {
+    "titel": "Drill 9 · Haftpflicht mit Eingriffsfenster",
+    "drill": 9
+  },
+  "6": {
+    "titel": "Zusatz zu Drill 6 · Angriff per Mail",
+    "drill": 6,
+    "zusatz": true,
+    "ab_welle": 1
+  },
+  "7": {
+    "titel": "Zusatz zu Drill 7 · Austricksen",
+    "drill": 7,
+    "zusatz": true,
+    "ab_welle": 2
+  },
+  "8": {
+    "titel": "Zusatz zu Drill 8 · Braucht jeder Fall eine Freigabe?",
+    "drill": 8,
+    "zusatz": true,
+    "ab_welle": 3
+  },
+  "9": {
+    "titel": "Zusatz zu Drill 9 · Sortier-Wettbewerb",
+    "drill": 9,
+    "zusatz": true,
+    "ab_welle": 4
+  }
+}

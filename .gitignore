@@ -1,0 +1,16 @@
+# lokal, nie committen
+.data/
+.env
+.mcp.json
+dozent/
+.instructor/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+postausgang/
+*.log
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md

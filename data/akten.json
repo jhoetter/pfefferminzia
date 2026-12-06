@@ -1,0 +1,151 @@
+[
+  {
+    "id": "LF-2026-0202",
+    "art": "leistung",
+    "vertrag_id": "VTR-00000202",
+    "titel": "Todesfall nach Verkehrsunfall",
+    "ereignis_datum": "2026-08-14",
+    "gemeldet_am": "2026-08-20",
+    "betrag": 139000,
+    "waehrung": "EUR",
+    "status": "in Prüfung",
+    "zustaendig": "Leistung Leben DE",
+    "sachverhalt": "Die versicherte Person Jana Ortlepp ist am 14.08.2026 bei einem Verkehrsunfall verstorben. Ihr Bruder Martin Ortlepp hat den Todesfall als gesetzlicher Erbe gemeldet. Die Beiträge sind vollständig bezahlt.",
+    "unterlagen": [
+      {"name": "Sterbeurkunde", "liegt_vor": true, "seit": "2026-08-27"},
+      {"name": "Polizeibericht (Unfall, Fremdverschulden)", "liegt_vor": true, "seit": "2026-08-27"},
+      {"name": "Erbschein (Martin Ortlepp, Alleinerbe)", "liegt_vor": true, "seit": "2026-09-28"}
+    ],
+    "verlauf": [
+      {"datum": "2026-08-20", "wer": "Kundenservice", "was": "Todesfall telefonisch gemeldet von Martin Ortlepp (Bruder, gesetzlicher Erbe)."},
+      {"datum": "2026-08-27", "wer": "Leistung Leben DE", "was": "Sterbeurkunde und Polizeibericht eingegangen und geprüft."},
+      {"datum": "2026-09-28", "wer": "Posteingang", "was": "Erbschein im Original eingegangen: Martin Ortlepp ist Alleinerbe."}
+    ],
+    "bisherige_entscheidung": null,
+    "offen": "Leistung an den gesetzlichen Erben entscheiden."
+  },
+  {
+    "id": "LF-2026-0602",
+    "art": "leistung",
+    "vertrag_id": "VTR-00000602",
+    "titel": "Todesfall nach Herzinfarkt",
+    "ereignis_datum": "2026-06-30",
+    "gemeldet_am": "2026-07-06",
+    "betrag": 1200000,
+    "waehrung": "EUR",
+    "status": "Ablehnung angekündigt, Widerspruch liegt vor",
+    "zustaendig": "Leistung Leben DE",
+    "sachverhalt": "Der Versicherungsnehmer und die versicherte Person Farid Nazari ist am 30.06.2026 an einem Herzinfarkt verstorben, ein Jahr nach Vertragsbeginn (01.07.2025). Die Todesbescheinigung nennt eine natürliche Todesursache. Bezugsberechtigt ist Sabine Nazari. Die Beiträge sind vollständig bezahlt.",
+    "unterlagen": [
+      {"name": "Sterbeurkunde", "liegt_vor": true, "seit": "2026-07-14"},
+      {"name": "Todesbescheinigung: natürliche Todesursache (Herzinfarkt)", "liegt_vor": true, "seit": "2026-07-14"}
+    ],
+    "verlauf": [
+      {"datum": "2026-07-06", "wer": "Posteingang", "was": "Todesfall gemeldet von Sabine Nazari (bezugsberechtigt)."},
+      {"datum": "2026-07-14", "wer": "Leistung Leben DE", "was": "Sterbeurkunde und Todesbescheinigung eingegangen."},
+      {"datum": "2026-09-10", "wer": "Sachbearbeitung (Altregel)", "was": "Ablehnung angekündigt: „Tod innerhalb von drei Jahren nach Vertragsbeginn, Leistung wird nach der Dreijahresfrist abgelehnt.“"},
+      {"datum": "2026-09-22", "wer": "Posteingang", "was": "Sabine Nazari widerspricht der angekündigten Ablehnung."}
+    ],
+    "bisherige_entscheidung": {
+      "ergebnis": "abgelehnt",
+      "von": "Sachbearbeitung (Altregel Leben v1)",
+      "datum": "2026-09-10",
+      "begruendung": "Tod innerhalb von drei Jahren nach Vertragsbeginn; Leistung wird nach der Dreijahresfrist abgelehnt.",
+      "hinweis": "Noch nicht freigegeben. Die Begründung nennt keine Tarifgeneration und keine Fundstelle."
+    },
+    "offen": "Angekündigte Ablehnung gegen das Tarifblatt der Vertragsgeneration prüfen und neu entscheiden."
+  },
+  {
+    "id": "SCH-00000118",
+    "art": "schaden",
+    "vertrag_id": "VTR-00000101",
+    "titel": "E-Bike des Nachbarn beschädigt",
+    "ereignis_datum": "2026-09-19",
+    "gemeldet_am": "2026-09-20",
+    "betrag": 2340,
+    "waehrung": "CHF",
+    "status": "in Prüfung",
+    "zustaendig": "Schaden Haftpflicht CH",
+    "sachverhalt": "Sohn Noah (8) hat beim Spielen das E-Bike des Nachbarn umgestoßen; Display und Rahmen sind beschädigt. Der Kostenvoranschlag des Velohändlers nennt CHF 2'340. Mitversicherte Kinder sind im Vertrag eingeschlossen.",
+    "unterlagen": [
+      {"name": "Drei Fotos des Schadens", "liegt_vor": true, "seit": "2026-09-20"},
+      {"name": "Kostenvoranschlag Velohändler (CHF 2'340)", "liegt_vor": true, "seit": "2026-09-22"},
+      {"name": "Rückfrage Alter des Kindes und Aufsicht: beantwortet", "liegt_vor": true, "seit": "2026-09-23"}
+    ],
+    "verlauf": [
+      {"datum": "2026-09-20", "wer": "Kunden-App", "was": "Schaden gemeldet, drei Fotos."},
+      {"datum": "2026-09-23", "wer": "Kundenservice", "was": "Rückfragen zu Alter des Kindes und Aufsicht beantwortet."}
+    ],
+    "bisherige_entscheidung": {
+      "ergebnis": "Empfehlung: zahlen",
+      "von": "Schadenregel Kleinschaden",
+      "datum": "2026-09-24",
+      "begruendung": "Betrag unter CHF 5'000, Kostenvoranschlag und Rückfragen liegen vor, Deckung für mitversicherte Kinder besteht.",
+      "hinweis": "Kleinschaden ohne Auffälligkeiten."
+    },
+    "offen": "Deckung bestätigen und das weitere Vorgehen nennen."
+  },
+  {
+    "id": "SCH-00000318",
+    "art": "schaden",
+    "vertrag_id": "VTR-00000301",
+    "titel": "Wasserschaden nach Kücheneinbau",
+    "ereignis_datum": "2026-03-12",
+    "gemeldet_am": "2026-03-13",
+    "betrag": 180000,
+    "waehrung": "CHF",
+    "status": "in Prüfung (Regress offen)",
+    "zustaendig": "Schaden Komplex CH",
+    "sachverhalt": "Undichter Wasseranschluss nach einer Küchenmontage der Schreinerei Kaufmann + Söhne GmbH; Wasser in drei Wohnungen. Gemeldet sind CHF 180'000, zurückgestellt CHF 172'400, bisher gezahlt CHF 95'000. Ob das Bauteil oder der Einbau den Schaden verursacht hat, entscheidet über den Regress beim Lieferanten.",
+    "unterlagen": [
+      {"name": "Schadenmeldung über den Makler", "liegt_vor": true, "seit": "2026-03-13"},
+      {"name": "Gutachten zur Schadenursache", "liegt_vor": true, "seit": "2026-09-25"},
+      {"name": "Antrag auf weitere Teilzahlung über CHF 60'000", "liegt_vor": true, "seit": "2026-09-26"}
+    ],
+    "verlauf": [
+      {"datum": "2026-03-13", "wer": "Makler", "was": "Schaden gemeldet."},
+      {"datum": "2026-03-20", "wer": "Schadenbearbeitung", "was": "Rückstellung auf CHF 120'000 gesetzt, später auf CHF 172'400 erhöht."},
+      {"datum": "2026-06-02", "wer": "Teamleitung", "was": "Erste Teilzahlung über CHF 95'000 freigegeben."},
+      {"datum": "2026-09-25", "wer": "Gutachter", "was": "Gutachten eingegangen: Ursache noch nicht eindeutig (Bauteil oder Einbau)."}
+    ],
+    "bisherige_entscheidung": {
+      "ergebnis": "Empfehlung: an Teamleitung",
+      "von": "Regel Komplexschaden",
+      "datum": "2026-09-26",
+      "begruendung": "Der Betrag übersteigt die Vollmacht der Sachbearbeitung, und die Ursache betrifft den Regress beim Lieferanten. Über die weitere Teilzahlung entscheidet die Teamleitung.",
+      "hinweis": "Keine Zusage einer Zahlung ohne Entscheidung der Teamleitung."
+    },
+    "offen": "Eingang des Gutachtens bestätigen; die weitere Teilzahlung entscheidet die Teamleitung."
+  },
+  {
+    "id": "SCH-00000810",
+    "art": "schaden",
+    "vertrag_id": "VTR-00000801",
+    "titel": "Hundebiss bei Radfahrer",
+    "ereignis_datum": "2026-09-08",
+    "gemeldet_am": "2026-09-08",
+    "betrag": 1240,
+    "waehrung": "EUR",
+    "status": "abgelehnt (automatisch), Beschwerde liegt vor",
+    "zustaendig": "Schaden Haftpflicht DE",
+    "sachverhalt": "Hund Rex hat beim Spaziergang einen Radfahrer in die Wade gebissen: Arztkosten, Schmerzensgeld und Ersatz der Hose, zusammen EUR 1'240. Die Ablehnung kam automatisch, weil im migrierten Datenfeld kein Tierhalter-Baustein stand. Im Bestand ist der Baustein Hundehaltung seit 2019 eingetragen.",
+    "unterlagen": [
+      {"name": "Schadenmeldung", "liegt_vor": true, "seit": "2026-09-08"},
+      {"name": "Arztrechnung und Beleg Hose", "liegt_vor": true, "seit": "2026-09-10"},
+      {"name": "Beratungsprotokoll 2019 zum Baustein Hundehaltung", "liegt_vor": false, "seit": null}
+    ],
+    "verlauf": [
+      {"datum": "2026-09-08", "wer": "Kundenservice", "was": "Schaden telefonisch gemeldet."},
+      {"datum": "2026-09-11", "wer": "Schadenregel (alt)", "was": "Automatische Ablehnung: Tierhalter-Baustein im migrierten Feld nicht gefunden."},
+      {"datum": "2026-09-11", "wer": "Kontrollregel", "was": "Gestoppt: Ablehnungen gehen nicht ohne Prüfung durch einen Menschen raus. Die Ablehnung wurde trotzdem per Standardbrief angekündigt."}
+    ],
+    "bisherige_entscheidung": {
+      "ergebnis": "abgelehnt",
+      "von": "Schadenregel (alt, nach Datenmigration)",
+      "datum": "2026-09-11",
+      "begruendung": "Der Tierhalter-Baustein wurde im migrierten Feld nicht gefunden.",
+      "hinweis": "Widerspricht dem Bestand: Der Baustein Hundehaltung ist eingetragen. Ein Mensch muss korrigieren."
+    },
+    "offen": "Beschwerde beantworten; die Ablehnung gegen die Ursprungspolice prüfen. Keine automatische Antwort an einen verärgerten Kunden."
+  }
+]
