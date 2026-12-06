@@ -1,0 +1,4 @@
+# Der Datensatz bleibt Byte für Byte so, wie er erzeugt wurde: Git wandelt hier keine Zeilenenden um.
+# Die Rohdateien der Altsysteme (data/raw/S/pvs) und eine Referenztabelle haben absichtlich
+# Windows-Zeilenenden; die Regel des übergeordneten Ordners würde sie beim Einchecken umschreiben.
+data/** -text
