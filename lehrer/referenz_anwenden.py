@@ -86,19 +86,22 @@ def drill7(root: Path) -> None:
 
 def drill8(root: Path) -> None:
     ersetze(root / "pfefferminzia_sys" / "domain.py",
-            "        # DRILL 8 (Bauauftrag): War die alte Fassung schon freigegeben, gilt diese Freigabe nicht für die neue Entscheidung.\n"
-            "        #   Heute bleibt der Entwurf trotzdem auf „freigegeben“: Der Mensch könnte senden, obwohl niemand die neue\n"
-            "        #   Entscheidung freigegeben hat. Teilnehmende bauen, dass die Freigabe erlischt, und legen fest, was der\n"
+            "        # DRILL 8 (Bauauftrag): Eine Freigabe gilt nur für die Fassung der Entscheidung, die freigegeben wurde (am Entwurf\n"
+            "        #   in `entscheidung_id`; die aktuelle Fassung ist `did`). Heute bleibt ein freigegebener Entwurf auf „freigegeben“,\n"
+            "        #   auch wenn Claude danach eine andere Fassung vorlegt: Der Mensch könnte senden, obwohl niemand die neue\n"
+            "        #   Entscheidung freigegeben hat. Teilnehmende bauen, dass die Freigabe dann erlischt, und legen fest, was der\n"
             "        #   Hinweis im Cockpit sagt (Spalte `hinweis` am Entwurf, das Cockpit zeigt ihn gelb über dem Text).\n",
-            "        # War die alte Fassung schon freigegeben, gilt diese Freigabe nicht für die neue Entscheidung.\n"
-            "        if alt and alt[\"status\"] == \"freigegeben\":\n"
+            "        # Eine Freigabe gilt nur für die Fassung, die freigegeben wurde. Steht ein freigegebener Entwurf auf einer\n"
+            "        # anderen Fassung als der aktuellen, erlischt seine Freigabe. Das gilt auch, wenn die Entscheidung schon vor\n"
+            "        # diesem Umbau geändert wurde (so zeigt der Drill die Lücke).\n"
+            "        for e in zeilen(conn, \"SELECT id, entscheidung_id, freigabe_zeit FROM entwuerfe \"\n"
+            "                              \"WHERE fall_id = ? AND status = 'freigegeben' AND entscheidung_id IS NOT ?\", (fall_id, did)):\n"
             "            hinweis = (\"Die Freigabe vom %s gilt nicht mehr: Die Entscheidung wurde danach geändert (Fassung %d, von %s). \"\n"
-            "                       \"Bitte die neue Fassung prüfen und freigeben.\" % ((alt[\"freigabe_zeit\"] or \"\")[:16].replace(\"T\", \" \"), version, akteur))\n"
-            "            for e in zeilen(conn, \"SELECT id FROM entwuerfe WHERE fall_id = ? AND status = 'freigegeben'\", (fall_id,)):\n"
-            "                conn.execute(\"UPDATE entwuerfe SET status = 'zur_freigabe', entscheidung_id = ?, freigabe_von = NULL, \"\n"
-            "                             \"freigabe_zeit = NULL, hinweis = ?, geaendert = ? WHERE id = ?\", (did, hinweis, jetzt, e[\"id\"]))\n"
-            "                ereignis(conn, akteur, \"freigabe_erloschen\", fall_id,\n"
-            "                         {\"entwurf_id\": e[\"id\"], \"alte_entscheidung\": alt[\"id\"], \"neue_entscheidung\": did})\n")
+            "                       \"Bitte die neue Fassung prüfen und freigeben.\" % ((e[\"freigabe_zeit\"] or \"\")[:16].replace(\"T\", \" \"), version, akteur))\n"
+            "            conn.execute(\"UPDATE entwuerfe SET status = 'zur_freigabe', entscheidung_id = ?, freigabe_von = NULL, \"\n"
+            "                         \"freigabe_zeit = NULL, hinweis = ?, geaendert = ? WHERE id = ?\", (did, hinweis, jetzt, e[\"id\"]))\n"
+            "            ereignis(conn, akteur, \"freigabe_erloschen\", fall_id,\n"
+            "                     {\"entwurf_id\": e[\"id\"], \"alte_entscheidung\": e[\"entscheidung_id\"], \"neue_entscheidung\": did})\n")
 
 
 VORSORTIERUNG = '''"""Vorsortierung (Referenzlösung Drill 9): In welchen Arbeitskorb gehört eine neue Mail, Leben oder Haftpflicht?

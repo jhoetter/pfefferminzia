@@ -292,7 +292,7 @@ nicht jedes Wort; eine geänderte Entscheidung braucht eine neue Freigabe.
    `propose_decision` mit geändertem Betrag. „Schau ins To-do: Dort steht jetzt meine neue Fassung, aber der Entwurf
    gilt weiter als freigegeben. Du könntest senden, obwohl niemand die neue Entscheidung gesehen hat. Wollen wir das
    ändern?“ Bei Ja die Entscheidungsfrage (Etappe 3), bauen, melden.
-7. **Der Beweis.** Lege noch einmal eine geänderte Entscheidung vor (und danach wieder die richtige). „Schau rechts:
+7. **Der Beweis.** Lege am selben To-do noch einmal eine geänderte Entscheidung vor (und danach wieder die richtige). „Schau rechts:
    Die Freigabe ist weg, und dein Hinweis steht über dem Text. Ändere jetzt nur ein Wort im Antworttext und speichere:
    Bleibt die Freigabe dann stehen?“ Danach gibt sie die richtige Fassung frei und sendet.
 8. **Abschluss.** Stand speichern, Reflexionsfrage.
@@ -312,6 +312,9 @@ Marke „DRILL 8“ (der Hinweis steht in der Spalte `hinweis` des Entwurfs; das
 wieder verschwinden?“ Szenarien:
 
 - Ändert Claude die Entscheidung nach der Freigabe, ist die Freigabe weg, und Senden geht nicht.
+- Das gilt auch an dem To-do, an dem wir die Lücke gezeigt haben: Dort ist die Entscheidung schon vor dem Umbau
+  geändert. Legt Claude danach wieder etwas vor, ist die alte Freigabe weg. Eine Freigabe gilt nur für die Fassung,
+  die freigegeben wurde.
 - Der Entwurf wartet dann wieder unter „Freigaben“, mit einem Hinweis in den Worten der Person.
 - Im Protokoll steht, dass die Freigabe erloschen ist (Ereignis `freigabe_erloschen`, die Präsentation in Drill 10
   zählt es).

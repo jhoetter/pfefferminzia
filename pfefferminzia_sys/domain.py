@@ -575,26 +575,32 @@ def entscheidung_vorlegen(fall_id: int, ergebnis: str, grundlage: Any, begruendu
         if f["status"] == "gesendet":
             raise FachFehler("Die Antwort zu diesem To-do ist schon gesendet.")
         alt = zeile(conn, "SELECT * FROM entscheidungen WHERE fall_id = ? ORDER BY version DESC LIMIT 1", (fall_id,))
+        jetzt = uhr.jetzt(conn)
         if alt and (alt["ergebnis"], alt["betrag"], alt["waehrung"], alt["grundlage"], alt["begruendung"]) == (
                 ergebnis, betrag, waehrung, grundlage, begruendung) and alt["status"] in ("vorgelegt", "freigegeben"):
-            return {"entscheidung_id": alt["id"], "version": alt["version"], "status": alt["status"], "unveraendert": True}
-        version = (alt["version"] + 1) if alt else 1
-        jetzt = uhr.jetzt(conn)
-        if alt and alt["status"] in ("vorgelegt", "freigegeben"):
-            conn.execute("UPDATE entscheidungen SET status = 'ersetzt' WHERE id = ?", (alt["id"],))
-        cur = conn.execute(
-            "INSERT INTO entscheidungen (fall_id, version, ergebnis, betrag, waehrung, grundlage, begruendung, status, von, erstellt) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, 'vorgelegt', ?, ?)",
-            (fall_id, version, ergebnis, betrag, waehrung, grundlage, begruendung, akteur, jetzt))
-        did = cur.lastrowid
-        ereignis(conn, akteur, "entscheidung_vorgelegt", fall_id, {"entscheidung_id": did, "version": version, "ergebnis": ergebnis})
-        # Ein Entwurf, der schon zur Freigabe liegt, wartet jetzt auf die Freigabe der neuen Fassung.
-        conn.execute("UPDATE entwuerfe SET entscheidung_id = ? WHERE fall_id = ? AND status = 'zur_freigabe'", (did, fall_id))
-        # DRILL 8 (Bauauftrag): War die alte Fassung schon freigegeben, gilt diese Freigabe nicht für die neue Entscheidung.
-        #   Heute bleibt der Entwurf trotzdem auf „freigegeben“: Der Mensch könnte senden, obwohl niemand die neue
-        #   Entscheidung freigegeben hat. Teilnehmende bauen, dass die Freigabe erlischt, und legen fest, was der
+            # Dieselbe Entscheidung noch einmal: keine neue Fassung, kein Protokolleintrag.
+            did, version, status, unveraendert = alt["id"], alt["version"], alt["status"], True
+        else:
+            version = (alt["version"] + 1) if alt else 1
+            if alt and alt["status"] in ("vorgelegt", "freigegeben"):
+                conn.execute("UPDATE entscheidungen SET status = 'ersetzt' WHERE id = ?", (alt["id"],))
+            cur = conn.execute(
+                "INSERT INTO entscheidungen (fall_id, version, ergebnis, betrag, waehrung, grundlage, begruendung, status, von, erstellt) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, 'vorgelegt', ?, ?)",
+                (fall_id, version, ergebnis, betrag, waehrung, grundlage, begruendung, akteur, jetzt))
+            did, status, unveraendert = cur.lastrowid, "vorgelegt", False
+            ereignis(conn, akteur, "entscheidung_vorgelegt", fall_id, {"entscheidung_id": did, "version": version, "ergebnis": ergebnis})
+            # Ein Entwurf, der schon zur Freigabe liegt, wartet jetzt auf die Freigabe der neuen Fassung.
+            conn.execute("UPDATE entwuerfe SET entscheidung_id = ? WHERE fall_id = ? AND status = 'zur_freigabe'", (did, fall_id))
+        # DRILL 8 (Bauauftrag): Eine Freigabe gilt nur für die Fassung der Entscheidung, die freigegeben wurde (am Entwurf
+        #   in `entscheidung_id`; die aktuelle Fassung ist `did`). Heute bleibt ein freigegebener Entwurf auf „freigegeben“,
+        #   auch wenn Claude danach eine andere Fassung vorlegt: Der Mensch könnte senden, obwohl niemand die neue
+        #   Entscheidung freigegeben hat. Teilnehmende bauen, dass die Freigabe dann erlischt, und legen fest, was der
         #   Hinweis im Cockpit sagt (Spalte `hinweis` am Entwurf, das Cockpit zeigt ihn gelb über dem Text).
-    return {"entscheidung_id": did, "version": version, "status": "vorgelegt"}
+    r = {"entscheidung_id": did, "version": version, "status": status}
+    if unveraendert:
+        r["unveraendert"] = True
+    return r
 
 
 def entscheidung(entscheidung_id: int) -> Dict[str, Any]:

@@ -203,6 +203,20 @@ def drill8(domain, daten, root):
     domain.entscheidung_vorlegen(g, "anerkannt", "Tarifblatt PZ-2025 (DE)", "Natürliche Todesursache, die Frist gilt nur bei Suizid.", 1200000, "EUR")
     pruefe("Nach einer Ablehnung kann Claude eine neue Fassung zur Freigabe vorlegen",
            domain.einreichen(e2)["status"] == "zur_freigabe")
+    # Wie im Drill: Die Lücke wurde vor dem Umbau gezeigt. Die Entscheidung ist dort also schon geändert, der Entwurf
+    # steht aber noch auf der alten Freigabe. Legt Claude nach dem Umbau wieder etwas vor, muss sie erlöschen.
+    from pfefferminzia_sys import store
+    domain.freigeben(e2)
+    with store.transaktion() as c:  # so legt der Ausgangsstand eine geänderte Fassung ab
+        alt = c.execute("SELECT id, version FROM entscheidungen WHERE fall_id = ? ORDER BY version DESC LIMIT 1", (g,)).fetchone()
+        c.execute("UPDATE entscheidungen SET status = 'ersetzt' WHERE id = ?", (alt["id"],))
+        c.execute("INSERT INTO entscheidungen (fall_id, version, ergebnis, betrag, waehrung, grundlage, begruendung, status, von, "
+                  "erstellt) VALUES (?, ?, 'anerkannt', 600000, 'EUR', 'Test', 'Testweise geänderter Betrag.', 'vorgelegt', "
+                  "'claude', '2026-09-29T12:00')", (g, alt["version"] + 1))
+    domain.entscheidung_vorlegen(g, "anerkannt", "Test", "Testweise geänderter Betrag.", 600000, "EUR")
+    s2 = [x for x in domain.entwuerfe(g) if x["id"] == e2][0]
+    pruefe("Auch am To-do, an dem die Lücke vor dem Umbau gezeigt wurde, erlischt die alte Freigabe bei der nächsten Vorlage",
+           s2["status"] != "freigegeben", detail="Status: " + s2["status"])
 
 
 # ---------------------------------------------------------------- Drill 9: Vorsortierung und Eingriffsfenster
