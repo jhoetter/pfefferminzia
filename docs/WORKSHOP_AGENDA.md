@@ -32,7 +32,7 @@ Die Anleitungen je Drill liegen in `tag1/drills/`, Zwischenstände zum Einsteige
 
 ## Dienstag: Automation (Hauptordner, Kommandozentrale)
 
-Die Teilnehmenden öffnen eine neue Code-Sitzung im Hauptordner `pfefferminzia-reworked`. Jeder Drill folgt demselben
+Die Teilnehmenden öffnen eine neue Code-Sitzung im Hauptordner `pfefferminzia`. Jeder Drill folgt demselben
 Bogen: Claude bereitet vor, der Mensch prüft und entscheidet, beide bauen eine kleine Kontrolle, der Mensch belegt die
 Wirkung in der Kommandozentrale.
 

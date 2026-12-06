@@ -83,16 +83,16 @@ jobs:
 
       - name: ZIP bauen und in Ordner mit Umlaut und Leerzeichen entpacken
         run: |
-          git archive --format=zip --prefix=pfefferminzia-reworked/ -o "$RUNNER_TEMP/pfefferminzia-reworked.zip" HEAD
+          git archive --format=zip --prefix=pfefferminzia/ -o "$RUNNER_TEMP/pfefferminzia.zip" HEAD
           mkdir -p "$RUNNER_TEMP/Übung mit Leerzeichen"
-          python -m zipfile -e "$RUNNER_TEMP/pfefferminzia-reworked.zip" "$RUNNER_TEMP/Übung mit Leerzeichen"
+          python -m zipfile -e "$RUNNER_TEMP/pfefferminzia.zip" "$RUNNER_TEMP/Übung mit Leerzeichen"
 
       - name: Systemcheck im entpackten Ordner
-        working-directory: ${{ runner.temp }}/Übung mit Leerzeichen/pfefferminzia-reworked
+        working-directory: ${{ runner.temp }}/Übung mit Leerzeichen/pfefferminzia
         run: python check.py --offline
 
       - name: Setup und Prüfszenarien im entpackten Ordner (sobald vorhanden)
-        working-directory: ${{ runner.temp }}/Übung mit Leerzeichen/pfefferminzia-reworked
+        working-directory: ${{ runner.temp }}/Übung mit Leerzeichen/pfefferminzia
         run: |
           if [ -f pfefferminzia.py ]; then python pfefferminzia.py setup; fi
           python -m unittest discover -s tests

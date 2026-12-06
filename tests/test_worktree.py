@@ -17,7 +17,7 @@ def _git(*args, cwd):
 class WorktreeErkennung(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="Pfefferminzia Worktree Ü "))
-        self.haupt = self.tmp / "pfefferminzia-reworked"
+        self.haupt = self.tmp / "pfefferminzia"
         self.haupt.mkdir()
         _git("init", "-q", cwd=self.haupt)
         _git("-c", "user.name=T", "-c", "user.email=t@example.invalid", "commit", "-q", "--allow-empty", "-m", "start", cwd=self.haupt)
@@ -42,7 +42,7 @@ class WorktreeErkennung(unittest.TestCase):
 
 class WorktreeStopp(unittest.TestCase):
     def test_einrichten_und_starten_halten_im_worktree_an(self):
-        haupt = Path("/irgendwo/pfefferminzia-reworked")
+        haupt = Path("/irgendwo/pfefferminzia")
         with mock.patch.object(paths, "worktree_hauptordner", return_value=haupt), \
                 mock.patch.object(cli, "bereit_machen") as bereit, \
                 mock.patch.object(cli, "hintergrund_starten") as hg, \

@@ -58,14 +58,14 @@ bevor es weitergeht.
 
 | Etappe | Du schreibst Claude | Dann prüfst du |
 |---|---|---|
-| **1 · Datensatz holen** | «Klone https://github.com/jhoetter/pfefferminzia-reworked in den Ordner pfefferminzia-reworked in meinem Benutzerordner und öffne den Ordner tag1.» | Die App fragt, ob du dem Ordner vertraust, und Claude fragt, ob es den Befehl ausführen darf: die Frage lesen und erlauben. Liegt danach in deinem Benutzerordner der Ordner `pfefferminzia-reworked` mit dem Unterordner `tag1`? Danach eine **neue Sitzung** starten und als Ordner genau **`tag1`** wählen, nicht `pfefferminzia-reworked` darüber. Erst dort geht es weiter. Hast du den Datensatz schon in der Einführung geholt, beginnst du hier mit der neuen Sitzung. |
+| **1 · Datensatz holen** | «Klone https://github.com/jhoetter/pfefferminzia in den Ordner pfefferminzia in meinem Benutzerordner und öffne den Ordner tag1.» | Die App fragt, ob du dem Ordner vertraust, und Claude fragt, ob es den Befehl ausführen darf: die Frage lesen und erlauben. Liegt danach in deinem Benutzerordner der Ordner `pfefferminzia` mit dem Unterordner `tag1`? Danach eine **neue Sitzung** starten und als Ordner genau **`tag1`** wählen, nicht `pfefferminzia` darüber. Erst dort geht es weiter. Hast du den Datensatz schon in der Einführung geholt, beginnst du hier mit der neuen Sitzung. |
 | **2 · Orientieren** (Vorführung in der Einführung; selbst stellen ist eine Zusatzaufgabe) | «Lies das Einstiegsblatt für Teilnehmende. Erkläre mir dann in fünf Sätzen und ohne Fachjargon: Wer ist Pfefferminzia – echt oder erfunden – und was verkauft sie wo, woher kommen die Daten, was ist der Stichtag, wie gross ist unser Übungsdatensatz, und was macht ihn für unsere Übungen besonders?» | In der Vorführung mitprüfen: Nennt Claude die Grösse des **Übungsausschnitts** (1'000 Personen und Firmen, knapp 1'500 Verträge) oder die Zahlen des ganzen Unternehmens (über eine Million Verträge)? In der Übung beginnst du nach der neuen Sitzung direkt mit Etappe 3. |
 | **3 · Erste Zahl** | «Wie viele unserer Kunden leben in der Schweiz, wie viele in Deutschland? Sag mir dazu, wen du als Kunden gezählt hast und aus welcher Quelle die Zahl stammt.» | Zuschauen, was Claude tut: Es liest, rechnet und fragt um Erlaubnis. Meist nennt Claude schon mehrere Zählweisen mit ihrer Definition. Nur wenn Claude bloss eine Zahl nennt, zuerst nachhaken: «Und wenn nur zählt, wer heute einen laufenden Vertrag hat?» **Dann entscheidest du:** Welche Zählweise empfiehlst du Lena Mbatha-Keller für ihre Unterlage an den Verwaltungsrat? Schreib Claude deine Empfehlung mit einem Satz Begründung und lass sie ablegen, zum Beispiel: «Ich empfehle Lena …, weil … Leg die Zahlen mit allen Zählweisen und meiner Empfehlung als Notiz für Lena in meinen Ergebnissen ab.» Entscheiden wird Lena. In Drill 1 seid ihr sie und findet deine Notiz vor. |
 | **4 · Eine Kundin, drei Systeme** | «Welche Verträge hat Simone Niederberger, und in welchen Systemen taucht sie auf? Zeig mir je Vertrag Produkt, Beginn, Status und Jahresprämie.» | Nachhaken: «Woher weisst du, dass das in allen Systemen dieselbe Person ist? Zeig mir, wie sie in jedem System eingetragen ist: Name, Geburtsdatum, Adresse.» Selbst entscheiden, ob dich die Antwort überzeugt, und was dir auffällt. Das sagst du deinem Peer oder bringst es in die Auswertung mit; eine weitere Frage an Claude dazu ist eine Zusatzaufgabe (siehe «Für Schnelle»). |
 
 ## Fertig, wenn
 
-- der Ordner `pfefferminzia-reworked` in deinem Benutzerordner liegt und deine Sitzung im Unterordner `tag1` läuft,
+- der Ordner `pfefferminzia` in deinem Benutzerordner liegt und deine Sitzung im Unterordner `tag1` läuft,
 - du weisst, wer Pfefferminzia ist, woher die Daten kommen und welcher Stichtag gilt (Etappe 2 in der Vorführung oder selbst gestellt),
 - du eine Zahl zu Kunden in der Schweiz und in Deutschland hast, **weisst, wie sie gezählt ist**, und
   deine Notiz für Lena in deinen Ergebnissen liegt,
@@ -76,16 +76,16 @@ bevor es weitergeht.
 Nimm den nächsten Hinweis erst, wenn du ihn brauchst.
 
 1. **Claude kennt den Datensatz nicht oder fragt nach Dateien?** Schau oben in der App, welcher
-   Ordner gewählt ist. Es muss der Ordner `tag1` sein, nicht `pfefferminzia-reworked` darüber und
+   Ordner gewählt ist. Es muss der Ordner `tag1` sein, nicht `pfefferminzia` darüber und
    nicht dein Benutzerordner. Neue Sitzung, richtigen Ordner wählen, Frage wiederholen. Liegt der
    Ordner in OneDrive oder auf dem Desktop, hol ihn neu in deinen Benutzerordner (unter Windows
-   `%USERPROFILE%\pfefferminzia-reworked`).
+   `%USERPROFILE%\pfefferminzia`).
 2. **Das Holen des Datensatzes klappt nicht?** Frag Claude: «Was fehlt auf meinem Rechner, damit
    das Klonen klappt? Nur den nächsten Schritt.» Meist fehlt das Programm Git. Lass dann nichts
    installieren, sondern melde dich bei der Kursleitung; bis es läuft, arbeitest du bei deinem Peer
    mit. Ausweg ohne Git, nach Absprache mit der Kursleitung: auf der Seite
-   github.com/jhoetter/pfefferminzia-reworked «Code» und «Download ZIP» klicken, im Benutzerordner
-   entpacken, den entpackten Ordner in `pfefferminzia-reworked` umbenennen und in Claude den
+   github.com/jhoetter/pfefferminzia «Code» und «Download ZIP» klicken, im Benutzerordner
+   entpacken, den entpackten Ordner in `pfefferminzia` umbenennen und in Claude den
    Unterordner `tag1` wählen.
 3. **Die Zahlen wirken seltsam oder widersprechen sich?** Frag: «Zeig mir, wie du gezählt hast:
    welche Tabelle, welcher Filter, welcher Stichtag.» Zahlen aus Firmenprofil und Geschichten

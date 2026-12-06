@@ -51,7 +51,7 @@ Benutzer-Installationen **ohne Administratorrechte** erlaubt sein (siehe Punkt 5
 **4. Netzwerk (WLAN am Veranstaltungsort)**
 - Freigabe von **`claude.ai`**, **`api.anthropic.com`** (am einfachsten `*.claude.ai` und `*.anthropic.com`) und **`github.com`**
   (dazu `codeload.github.com` und `*.githubusercontent.com`) auf Port 443.
-- **Repo, das wir nutzen: `https://github.com/jhoetter/pfefferminzia-reworked`** (rund 30 MB). Die Teilnehmenden laden es einmal
+- **Repo, das wir nutzen: `https://github.com/jhoetter/pfefferminzia`** (rund 30 MB). Die Teilnehmenden laden es einmal
   per HTTPS (Port 443) herunter; SSH (Port 22) und ein GitHub-Konto sind nicht nötig.
 - Netz braucht es nur für Claude selbst und einmal für das Klonen von GitHub. Die Übungs-Software baut keine Verbindung ins
   Netz auf: Alle Mails sind Übungsmails auf dem Gerät, es gibt kein Postfach, kein Passwort und keinen Schlüssel.
@@ -84,7 +84,7 @@ Benutzer-Installationen **ohne Administratorrechte** erlaubt sein (siehe Punkt 5
 
 **8. Nach dem Workshop**
 - In der Claude-App abmelden. Gastprofile löschen oder zurücksetzen.
-- Der Ordner `pfefferminzia-reworked` enthält nur erfundene Daten und kann gelöscht werden. Wer eigene Ergebnisse vom Montag
+- Der Ordner `pfefferminzia` enthält nur erfundene Daten und kann gelöscht werden. Wer eigene Ergebnisse vom Montag
   behalten will, kopiert vorher den Ordner `tag1/meine-ergebnisse`.
 
 ## Was **nicht** nötig ist
@@ -97,7 +97,7 @@ ein Mailserver oder Postfach, Schlüssel oder Passwörter für die Übungs-Softw
 - Was Teilnehmende in Claude schreiben und was Claude dabei aus dem Übungsordner liest, geht an **Anthropic** (über `claude.ai`
   und `api.anthropic.com`). Es sind **erfundene Daten**; echte Kunden-, Vertrags- oder Schadendaten bitte nicht eingeben (wir
   weisen im Workshop ausdrücklich darauf hin).
-- Die Übungs-Software kommt von **GitHub** (`https://github.com/jhoetter/pfefferminzia-reworked`) und läuft **nur lokal** auf
+- Die Übungs-Software kommt von **GitHub** (`https://github.com/jhoetter/pfefferminzia`) und läuft **nur lokal** auf
   dem Gerät. Es wird nur heruntergeladen, nichts hochgeladen.
 - Es gibt **keine echten E-Mails**. „Senden“ in der Kommandozentrale legt eine Antwort nur als Datei im Ordner `postausgang`
   ab; es verlässt nichts das Gerät. Der lokale Stand liegt im Ordner `.data` (im Kern die SQLite-Datei `pfefferminzia.db`).

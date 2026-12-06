@@ -7,7 +7,7 @@ Ganz unten steht die Fehlerbehebung, und die Kursleitung hilft dir am
 Workshop-Tag.
 
 Du brauchst vier Dinge: **Python**, **Git**, die **Claude-App** und **unseren
-Ordner** `pfefferminzia-reworked`. Mehr wird nicht installiert: kein pip, kein
+Ordner** `pfefferminzia`. Mehr wird nicht installiert: kein pip, kein
 uv, kein Node, kein npm. Alle Daten im Workshop sind erfunden, auch die
 Pfefferminzia Versicherungen AG selbst.
 
@@ -25,7 +25,7 @@ brauchst du nur noch Schritt 3 (anmelden) und Schritt 6 (der erste Start).
 | | Montag (Tag 1, Drills 0 bis 5) | Dienstag (Tag 2, Drills 6 bis 10) |
 | --- | --- | --- |
 | Programme | Claude-App, Git, Python | dieselben |
-| Ordner für die Sitzung in Claude | `tag1` (liegt im Ordner `pfefferminzia-reworked`) | `pfefferminzia-reworked` selbst |
+| Ordner für die Sitzung in Claude | `tag1` (liegt im Ordner `pfefferminzia`) | `pfefferminzia` selbst |
 | Kommandozentrale | nein | ja, eine Seite im Browser auf deinem eigenen Gerät |
 | Browser | Chrome oder Edge (damit erzeugt Claude in Drill 5 ein PDF; ohne geht es von Hand über „Drucken“) | ein aktueller Browser |
 | Optional | das Notizprogramm Obsidian; es geht auch ohne (siehe `tag1/START.md`) | nichts |
@@ -146,7 +146,7 @@ Ordner am Montag schon da, lässt du im Kurs den Satz zum Klonen weg und
 öffnest gleich den Ordner `tag1`.
 
 Wichtig ist, **wo** der Ordner liegt: direkt in deinem **Benutzerordner**
-(`C:\Users\dein-name\pfefferminzia-reworked`), **nicht** auf dem Schreibtisch,
+(`C:\Users\dein-name\pfefferminzia`), **nicht** auf dem Schreibtisch,
 nicht in Dokumenten und nicht in OneDrive. Diese Ordner werden oft umgeleitet
 und machen Probleme.
 
@@ -155,18 +155,18 @@ und machen Probleme.
 2. Tippe:
 
 ```
-git clone https://github.com/jhoetter/pfefferminzia-reworked
+git clone https://github.com/jhoetter/pfefferminzia
 ```
 
 3. Danach:
 
 ```
-cd pfefferminzia-reworked
+cd pfefferminzia
 ```
 
 **So erkennst du, dass es geklappt hat:** Der Befehl endet ohne rote
 Fehlermeldung, und vor dem Cursor steht jetzt
-`C:\Users\dein-name\pfefferminzia-reworked>`. Der Ordner ist rund 30 MB groß;
+`C:\Users\dein-name\pfefferminzia>`. Der Ordner ist rund 30 MB groß;
 das Herunterladen dauert je nach WLAN einen Moment.
 
 - Fragt GitHub nach **Benutzername und Passwort**: Fenster schließen und den
@@ -178,26 +178,26 @@ das Herunterladen dauert je nach WLAN einen Moment.
 Ist GitHub gesperrt oder fehlt Git noch, kommst du auch mit einer ZIP-Datei an
 den Ordner:
 
-1. Die Kursleitung gibt dir die Datei **pfefferminzia-reworked.zip** (per
+1. Die Kursleitung gibt dir die Datei **pfefferminzia.zip** (per
    Stick oder Link, siehe [OFFLINE_PAKET.md](OFFLINE_PAKET.md)). Auch von GitHub
-   geht es: Seite `github.com/jhoetter/pfefferminzia-reworked` → grüner Knopf
+   geht es: Seite `github.com/jhoetter/pfefferminzia` → grüner Knopf
    **„Code“** → **„Download ZIP“**.
 2. Lege die ZIP-Datei in deinen Benutzerordner `C:\Users\dein-name`.
 3. **Rechtsklick auf die Datei → „Alle extrahieren …“**, Ziel
    `C:\Users\dein-name`, **„Extrahieren“**.
 4. Heißt der entstandene Ordner anders (von GitHub oft
-   `pfefferminzia-reworked-main`), benenne ihn in **`pfefferminzia-reworked`** um.
+   `pfefferminzia-main`), benenne ihn in **`pfefferminzia`** um.
 5. Öffne den Ordner. **Der richtige Ordner ist der, in dem direkt die Datei
    `check.py` und der Ordner `tag1` liegen.** Manchmal liegt er einen Ordner
    tiefer (doppelt verschachtelt): Dann zieh den inneren Ordner nach oben.
-6. Öffne ein Terminal und tippe `cd pfefferminzia-reworked`.
+6. Öffne ein Terminal und tippe `cd pfefferminzia`.
 
 Git solltest du trotzdem installieren, sobald es geht: Die Claude-App braucht
 es auf Windows, und am Dienstag speichert Claude damit deinen Stand.
 
 ## Schritt 5: Den Systemcheck laufen lassen
 
-Im Terminal, im Ordner `pfefferminzia-reworked`:
+Im Terminal, im Ordner `pfefferminzia`:
 
 ```
 python check.py
@@ -237,10 +237,10 @@ Der ganze Einstieg steht in `tag1/START.md`. In Kürze:
 2. **Liegt der Ordner noch nicht auf deinem Gerät:** Starte eine neue Sitzung
    in deinem Benutzerordner und schreibe:
 
-> Klone https://github.com/jhoetter/pfefferminzia-reworked in den Ordner pfefferminzia-reworked in meinem Benutzerordner und öffne den Ordner tag1.
+> Klone https://github.com/jhoetter/pfefferminzia in den Ordner pfefferminzia in meinem Benutzerordner und öffne den Ordner tag1.
 
 3. Starte eine **neue Sitzung** und wähle als Ordner genau **`tag1`**, nicht
-   `pfefferminzia-reworked` darüber. Fragt die App, ob du dem Ordner vertraust:
+   `pfefferminzia` darüber. Fragt die App, ob du dem Ordner vertraust:
    **Ja**.
 4. Schreibe: „Ich möchte mit Drill 0 weitermachen.“
 
@@ -251,7 +251,7 @@ noch nicht.
 ### Dienstag (Tag 2): die Kommandozentrale
 
 1. Öffne die **Claude-App** und wähle den Reiter **„Code“**.
-2. Starte eine **neue Sitzung** und wähle als Ordner **`pfefferminzia-reworked`**
+2. Starte eine **neue Sitzung** und wähle als Ordner **`pfefferminzia`**
    in deinem Benutzerordner (diesmal nicht `tag1`). **Entferne vor der ersten
    Nachricht das Häkchen „Worktree“** unter dem Eingabefeld.
 3. Schreibe in das Eingabefeld:
@@ -271,7 +271,7 @@ verbunden.
 *Wenn der Ordner am Dienstag noch fehlt* (du warst am Montag nicht dabei):
 Starte die Sitzung in deinem Benutzerordner und schreibe:
 
-> Klone https://github.com/jhoetter/pfefferminzia-reworked in den Ordner pfefferminzia-reworked in meinem Benutzerordner und starte die Kommandozentrale. Ich bin in Drill 6.
+> Klone https://github.com/jhoetter/pfefferminzia in den Ordner pfefferminzia in meinem Benutzerordner und starte die Kommandozentrale. Ich bin in Drill 6.
 
 **So erkennst du, dass es geklappt hat:** Du siehst die Kommandozentrale mit
 dem Eingang, im Browser oder rechts in der Claude-App. Echte E-Mails gibt es
@@ -328,7 +328,7 @@ Sicherheitseinstellungen.
 Öffne selbst einen Browser und tippe in die Adresszeile `127.0.0.1:3006`.
 
 **Claude sagt, die Sitzung läuft in einer Nebenkopie (Worktree).**
-Öffne eine neue Code-Sitzung im Ordner `pfefferminzia-reworked` und entferne
+Öffne eine neue Code-Sitzung im Ordner `pfefferminzia` und entferne
 **vor der ersten Nachricht** das Häkchen „Worktree“ unter dem Eingabefeld.
 
 **Claude sagt am Dienstag, ihm fehlen die Werkzeuge.**
@@ -338,7 +338,7 @@ Ordner (ohne „Worktree“), bestätige die Rückfragen mit **Ja** und schreibe
 
 **Claude kennt am Montag den Datensatz nicht.**
 Schau in der App nach, welcher Ordner gewählt ist. Am Montag muss es genau
-`tag1` sein, am Dienstag `pfefferminzia-reworked`. Neue Sitzung, richtigen
+`tag1` sein, am Dienstag `pfefferminzia`. Neue Sitzung, richtigen
 Ordner wählen, Frage wiederholen.
 
 **Gar nichts geht.**

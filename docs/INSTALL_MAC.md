@@ -6,7 +6,7 @@ Schritt steht, woran du erkennst, dass es geklappt hat. Alle Daten im Workshop
 sind erfunden, auch die Pfefferminzia Versicherungen AG selbst.
 
 Du brauchst: **Git**, **Python 3**, die **Claude-App** und **unseren Ordner**
-`pfefferminzia-reworked`. Die „Befehlszeilentools“ von Apple bringen Git **und**
+`pfefferminzia`. Die „Befehlszeilentools“ von Apple bringen Git **und**
 Python 3 in einem Rutsch mit. Das reicht für uns. Mehr wird nicht installiert:
 kein pip, kein uv, kein Node, kein npm.
 
@@ -25,7 +25,7 @@ brauchst du nur noch Schritt 2 (anmelden) und Schritt 5 (der erste Start).
 | | Montag (Tag 1, Drills 0 bis 5) | Dienstag (Tag 2, Drills 6 bis 10) |
 | --- | --- | --- |
 | Programme | Claude-App, Git, Python | dieselben |
-| Ordner für die Sitzung in Claude | `tag1` (liegt im Ordner `pfefferminzia-reworked`) | `pfefferminzia-reworked` selbst |
+| Ordner für die Sitzung in Claude | `tag1` (liegt im Ordner `pfefferminzia`) | `pfefferminzia` selbst |
 | Kommandozentrale | nein | ja, eine Seite im Browser auf deinem eigenen Gerät |
 | Browser | Chrome oder Edge (damit erzeugt Claude in Drill 5 ein PDF; ohne geht es von Hand über „Drucken“) | ein aktueller Browser |
 | Optional | das Notizprogramm Obsidian; es geht auch ohne (siehe `tag1/START.md`) | nichts |
@@ -106,15 +106,15 @@ um deinen Mac vorab mit dem Systemcheck aus Schritt 4 zu prüfen. Liegt der
 Ordner am Montag schon da, lässt du im Kurs den Satz zum Klonen weg und
 öffnest gleich den Ordner `tag1`.
 
-Der Ordner liegt in deinem **Benutzerordner**: `~/pfefferminzia-reworked`
+Der Ordner liegt in deinem **Benutzerordner**: `~/pfefferminzia`
 (nicht auf dem Schreibtisch, nicht in iCloud Drive).
 
 Tippe im Terminal:
 
 ```
 cd ~
-git clone https://github.com/jhoetter/pfefferminzia-reworked
-cd pfefferminzia-reworked
+git clone https://github.com/jhoetter/pfefferminzia
+cd pfefferminzia
 ```
 
 **So erkennst du, dass es geklappt hat:** Der Befehl endet ohne rote
@@ -124,15 +124,15 @@ nach WLAN einen Moment.
 
 **Geht Klonen nicht** (GitHub fragt nach einem Kennwort, oder das WLAN
 blockiert es)? Nimm den **ZIP-Weg**: Die Kursleitung gibt dir die Datei
-`pfefferminzia-reworked.zip` (siehe [OFFLINE_PAKET.md](OFFLINE_PAKET.md)).
+`pfefferminzia.zip` (siehe [OFFLINE_PAKET.md](OFFLINE_PAKET.md)).
 Lege sie in deinen Benutzerordner und doppelklicke sie. Es entsteht ein Ordner;
-heißt er anders, benenne ihn in `pfefferminzia-reworked` um. Der richtige
+heißt er anders, benenne ihn in `pfefferminzia` um. Der richtige
 Ordner ist der, in dem direkt `check.py` und der Ordner `tag1` liegen. Dann im
-Terminal: `cd ~/pfefferminzia-reworked`.
+Terminal: `cd ~/pfefferminzia`.
 
 ## Schritt 4: Den Systemcheck laufen lassen
 
-Im Terminal, im Ordner `pfefferminzia-reworked`:
+Im Terminal, im Ordner `pfefferminzia`:
 
 ```
 python3 check.py
@@ -167,10 +167,10 @@ Der ganze Einstieg steht in `tag1/START.md`. In Kürze:
 2. **Liegt der Ordner noch nicht auf deinem Mac:** Starte eine neue Sitzung in
    deinem Benutzerordner und schreibe:
 
-> Klone https://github.com/jhoetter/pfefferminzia-reworked in den Ordner pfefferminzia-reworked in meinem Benutzerordner und öffne den Ordner tag1.
+> Klone https://github.com/jhoetter/pfefferminzia in den Ordner pfefferminzia in meinem Benutzerordner und öffne den Ordner tag1.
 
 3. Starte eine **neue Sitzung** und wähle als Ordner genau **`tag1`**, nicht
-   `pfefferminzia-reworked` darüber. Fragt die App, ob du dem Ordner vertraust:
+   `pfefferminzia` darüber. Fragt die App, ob du dem Ordner vertraust:
    **Ja**.
 4. Schreibe: „Ich möchte mit Drill 0 weitermachen.“
 
@@ -181,7 +181,7 @@ noch nicht.
 ### Dienstag (Tag 2): die Kommandozentrale
 
 1. Öffne die **Claude-App** und wähle den Reiter **„Code“**.
-2. Starte eine **neue Sitzung** mit dem Ordner **`pfefferminzia-reworked`** in
+2. Starte eine **neue Sitzung** mit dem Ordner **`pfefferminzia`** in
    deinem Benutzerordner (diesmal nicht `tag1`). **Entferne vor der ersten
    Nachricht das Häkchen „Worktree“** unter dem Eingabefeld.
 3. Schreibe:
@@ -199,7 +199,7 @@ verbunden.
 *Wenn der Ordner am Dienstag noch fehlt* (du warst am Montag nicht dabei):
 Starte die Sitzung in deinem Benutzerordner und schreibe:
 
-> Klone https://github.com/jhoetter/pfefferminzia-reworked in den Ordner pfefferminzia-reworked in meinem Benutzerordner und starte die Kommandozentrale. Ich bin in Drill 6.
+> Klone https://github.com/jhoetter/pfefferminzia in den Ordner pfefferminzia in meinem Benutzerordner und starte die Kommandozentrale. Ich bin in Drill 6.
 
 **So erkennst du, dass es geklappt hat:** Du siehst die Kommandozentrale unter
 `http://127.0.0.1:3006` mit dem Eingang, im Browser oder rechts in der
@@ -231,10 +231,10 @@ frag Claude nach der Adresse.
 
 **Eine Meldung „… möchte Zugriff auf Dateien im Ordner Dokumente/Schreibtisch“.**
 Das kannst du **„Erlauben“**. Besser ist: Der Ordner liegt gar nicht dort,
-sondern direkt in `~/pfefferminzia-reworked`.
+sondern direkt in `~/pfefferminzia`.
 
 **Claude sagt, die Sitzung läuft in einer Nebenkopie (Worktree).**
-Öffne eine neue Code-Sitzung im Ordner `pfefferminzia-reworked` und entferne
+Öffne eine neue Code-Sitzung im Ordner `pfefferminzia` und entferne
 **vor der ersten Nachricht** das Häkchen „Worktree“ unter dem Eingabefeld.
 
 **Claude sagt am Dienstag, ihm fehlen die Werkzeuge.**
@@ -244,7 +244,7 @@ Ordner (ohne „Worktree“), bestätige die Rückfragen mit **Ja** und schreibe
 
 **Claude kennt am Montag den Datensatz nicht.**
 Schau in der App nach, welcher Ordner gewählt ist. Am Montag muss es genau
-`tag1` sein, am Dienstag `pfefferminzia-reworked`. Neue Sitzung, richtigen
+`tag1` sein, am Dienstag `pfefferminzia`. Neue Sitzung, richtigen
 Ordner wählen, Frage wiederholen.
 
 **Gar nichts geht.**

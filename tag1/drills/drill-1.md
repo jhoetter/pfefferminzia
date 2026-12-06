@@ -34,7 +34,7 @@ Sie ist die Grundlage für deine Präsentation am Ende des Tages.
 ## Vorher kurz einstellen
 
 Claude-App, Reiter **Code**, Modell **Sonnet**, Ordner **`tag1`** (nicht der Ordner
-`pfefferminzia-reworked` darüber). Am besten eine neue Sitzung beginnen. Aus Drill 0 brauchst du nichts.
+`pfefferminzia` darüber). Am besten eine neue Sitzung beginnen. Aus Drill 0 brauchst du nichts.
 Liegt Tiagos Notiz zur Kundenzahl in deinen Ergebnissen, liest Claude sie in Etappe 1 mit.
 
 ## Dialog in vier Etappen

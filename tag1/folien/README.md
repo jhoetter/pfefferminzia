@@ -15,7 +15,7 @@ dieses Ordners.
 ## Stand der Folien
 
 Die Folien stammen aus einem früheren Durchlauf des Kurses. Angepasst sind die Angaben zum Einrichten (der Auftrag zum
-Holen des Arbeitsstands in Drill 0, die Ordnernamen `pfefferminzia-reworked` und `tag1`, die Pfade zu Anleitungen und
+Holen des Arbeitsstands in Drill 0, die Ordnernamen `pfefferminzia` und `tag1`, die Pfade zu Anleitungen und
 Notizbuch), die Titel der Dienstag-Drills auf der Programm-Folie und die Datumszeilen: Kalenderdatum und Ort des
 früheren Durchlaufs sind entfernt, die Uhrzeiten sind geblieben. Das PDF ist aus diesen Folien neu erzeugt.
 

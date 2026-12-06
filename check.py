@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Pfefferminzia-Systemcheck: prüft, ob dieses Gerät für den Workshop bereit ist.
 
-Aufruf (im Ordner pfefferminzia-reworked):
+Aufruf (im Ordner pfefferminzia):
 
     python check.py              alles prüfen
     python check.py --netz       nur Internet und Proxy prüfen
@@ -339,8 +339,8 @@ def pruefe_pfad(repo, env=None, home=None, plattform=None):
         return Ergebnis("pfad", OK, "Ordner", "Der Ordner liegt an einem guten Platz.")
     return Ergebnis(
         "pfad", WARN, "Ordner", " ".join(probleme),
-        "Am besten liegt der Ordner direkt im Benutzerordner, z. B. C:\\Users\\<du>\\pfefferminzia-reworked "
-        "(Mac: ~/pfefferminzia-reworked), nicht in OneDrive und nicht auf dem Schreibtisch.")
+        "Am besten liegt der Ordner direkt im Benutzerordner, z. B. C:\\Users\\<du>\\pfefferminzia "
+        "(Mac: ~/pfefferminzia), nicht in OneDrive und nicht auf dem Schreibtisch.")
 
 
 def pruefe_schreiben(repo):

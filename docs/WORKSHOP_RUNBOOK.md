@@ -42,7 +42,7 @@ spielt am Montag keine Rolle.
 
 ## Am Dienstag (Tag 2)
 
-- **Einstieg:** neue Code-Sitzung im Ordner `pfefferminzia-reworked` (nicht `tag1`), Häkchen „Worktree“ entfernen,
+- **Einstieg:** neue Code-Sitzung im Ordner `pfefferminzia` (nicht `tag1`), Häkchen „Worktree“ entfernen,
   dann: „Starte die Kommandozentrale. Ich bin in Drill 6.“ Beim allerersten Start richtet Claude die Verbindung zu
   seinen Werkzeugen ein und bittet einmal um eine neue Sitzung („weiter mit Drill 6“). Das ist erwartet.
 - **Neue Mails:** Die Teilnehmenden klicken oben rechts auf „Postfach abrufen“ und dann auf „Mails für Drill N
@@ -116,5 +116,5 @@ Zum Mitnehmen: der Steckbrief aus `MEINE_ERWEITERUNGEN.md` als Vorlage für den 
 
 Im früheren Durchlauf haben die Teilnehmenden in Drill 10 ein kurzes Video aus Code gebaut. Das braucht Node und
 gehört deshalb nicht in dieses schlanke Repo; Drill 10 ist jetzt die Präsentation für den Vorstand. Wer das Video
-zeigen möchte, führt es als Lehrperson am eigenen Gerät vor (Material im früheren Repo `pfefferminzia`:
+zeigen möchte, führt es als Lehrperson am eigenen Gerät vor (Material im früheren Repo `pfefferminzia-archive`:
 `docs/VIDEO_REMOTION.md` und `video-beispiel/`).

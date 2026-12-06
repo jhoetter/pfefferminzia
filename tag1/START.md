@@ -7,8 +7,8 @@ Willkommen bei Pfefferminzia, einem frei erfundenen Versicherer, an dem du Arbei
 Du arbeitest im Kurs nur in der Claude-App, im Reiter «Code». Ein Terminal brauchst du nicht, ein GitHub-Konto auch nicht.
 
 1. **App einstellen:** Claude-App öffnen, Reiter «Code», Modell Sonnet.
-2. **Arbeitsstand holen:** im Reiter «Code» eine neue Sitzung in deinem Benutzerordner beginnen (Windows: `C:\Users\<dein Name>`, nicht OneDrive, nicht Desktop) und schreiben: «Klone https://github.com/jhoetter/pfefferminzia-reworked in den Ordner pfefferminzia-reworked in meinem Benutzerordner und öffne den Ordner tag1.» Claude holt den Arbeitsstand mit dem Programm Git; die Vertrauensfrage der App und die Erlaubnis für den Befehl bestätigst du. Du lädst nur herunter und arbeitest danach lokal auf deinem Rechner; nichts wird hochgeladen.
-3. **Ordner öffnen:** neue Sitzung im Reiter «Code» und genau den Ordner `tag1` wählen, nicht `pfefferminzia-reworked` darüber. Fragt die App, ob du dem Ordner vertraust: Ja.
+2. **Arbeitsstand holen:** im Reiter «Code» eine neue Sitzung in deinem Benutzerordner beginnen (Windows: `C:\Users\<dein Name>`, nicht OneDrive, nicht Desktop) und schreiben: «Klone https://github.com/jhoetter/pfefferminzia in den Ordner pfefferminzia in meinem Benutzerordner und öffne den Ordner tag1.» Claude holt den Arbeitsstand mit dem Programm Git; die Vertrauensfrage der App und die Erlaubnis für den Befehl bestätigst du. Du lädst nur herunter und arbeitest danach lokal auf deinem Rechner; nichts wird hochgeladen.
+3. **Ordner öffnen:** neue Sitzung im Reiter «Code» und genau den Ordner `tag1` wählen, nicht `pfefferminzia` darüber. Fragt die App, ob du dem Ordner vertraust: Ja.
 4. **Claude kennt den Ordner:** Claude liest die Datei `CLAUDE.md` und kennt damit den Datensatz. Braucht Claude für eine Auswertung Python, prüft es selbst, was auf deinem Rechner da ist; du installierst nichts.
 5. **Erste Frage stellen**, zum Beispiel: «Erkläre mir, was in diesem Datensatz steckt, und zeige mir die fünf grössten Tabellen.»
 6. **Mit einem Drill beginnen:** «Ich möchte mit Drill 0 weitermachen.» Claude zeigt dir Rolle, Ziel und den ersten Schritt.
@@ -76,8 +76,8 @@ Ist Obsidian nicht installiert, sag Claude: «Zeig mir das Notizbuch im Browser.
 Im Kurs nicht nötig. Wer lieber im Terminal arbeitet:
 
 ```bash
-git clone https://github.com/jhoetter/pfefferminzia-reworked
-cd pfefferminzia-reworked/tag1
+git clone https://github.com/jhoetter/pfefferminzia
+cd pfefferminzia/tag1
 claude
 ```
 

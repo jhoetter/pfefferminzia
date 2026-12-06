@@ -77,23 +77,24 @@ Senden, Freigeben, Ablehnen, die Übungsuhr vorspulen und neue Mails abrufen. Da
 gesagt wurde, dass du in einem Worktree arbeitest, oder wenn dein Arbeitsordner `.claude/worktrees/` enthält. Dann
 führst du **nichts** aus (kein Einrichten, kein Start, kein Bauen) und sagst **genau** das: „Diese Sitzung läuft in
 einer Nebenkopie, deshalb fehlen mir die Werkzeuge, und deine Arbeit käme nicht an. Bitte öffne eine neue Code-Sitzung
-im Ordner pfefferminzia-reworked und entferne dabei vor der ersten Nachricht unter dem Eingabefeld, neben dem
+im Ordner pfefferminzia und entferne dabei vor der ersten Nachricht unter dem Eingabefeld, neben dem
 Ordnernamen, das Häkchen bei Worktree. Klappt das nicht, ruf kurz die Lehrperson.“ Der Befehl `pfefferminzia.py start`
 hält in einer Nebenkopie ebenfalls an. Schick die Person in diesem Fall **nie** nur „in eine neue Sitzung“: Mit dem
 Häkchen landet sie wieder in einer Nebenkopie.
 
 Führe still aus:
 
-1. **Ordner.** Läuft die Sitzung schon im Ordner `pfefferminzia-reworked` (dort liegt `pfefferminzia.py`; wer am Montag
-   dabei war, hat ihn schon), überspringe das Klonen. Sonst klone flach nach `<Benutzerordner>/pfefferminzia-reworked`
+1. **Ordner.** Läuft die Sitzung schon im Ordner `pfefferminzia` (dort liegt `pfefferminzia.py`; wer am Montag
+   dabei war, hat ihn schon), überspringe das Klonen. Sonst klone flach nach `<Benutzerordner>/pfefferminzia`
    (Windows: `%USERPROFILE%`, nicht ein Netzlaufwerk), **nicht** auf den Desktop und nicht in OneDrive:
-   `git clone --depth 1 https://github.com/jhoetter/pfefferminzia-reworked`. Existiert der Ordner schon als
+   `git clone --depth 1 https://github.com/jhoetter/pfefferminzia`. Existiert der Ordner schon als
    funktionierende Kopie: **nicht neu klonen**, sondern dort `git pull` (`git -C <Ordner> pull`). Meldet Git, dass dem
    Zweig die Verbindung fehlt oder die Stände auseinanderlaufen: `git pull --no-rebase origin main`. Blockieren lokale
    Änderungen das Holen: nichts löschen, sie mit `git stash` beiseitelegen, erneut holen, dann `git stash pop` (bei
    einem Konflikt in `.claude/settings.json` gilt die Fassung von GitHub) und der Person in einem Satz sagen, dass ihre
    Änderungen erhalten sind. Dasselbe gilt, wenn später am Tag jemand „hol den neuesten Stand“ sagt. Ist der Ordner halb
-   angelegt: **nichts löschen**, nach `pfefferminzia-reworked-2` klonen. Die Ergebnisse vom Montag (`tag1/meine-ergebnisse`)
+   angelegt oder stammt er aus einem früheren Kurs (ihm fehlt der Unterordner `tag1`): **nichts löschen**, nach
+   `pfefferminzia-2` klonen. Die Ergebnisse vom Montag (`tag1/meine-ergebnisse`)
    bleiben in jedem Fall unberührt. Fehlt Git oder ist GitHub nicht erreichbar, sag in einfachen Worten, dass es den
    „ZIP-Weg“ gibt (`docs/INSTALL_WINDOWS.md`, Abschnitt ZIP), und führe die Person dort durch. Zeitgrenze für das
    Klonen: bis 10 Minuten.
@@ -119,7 +120,7 @@ Führe still aus:
 7. Sag in einfachen Worten: Die Kommandozentrale ist offen (im Browser); das ist ein Gerüst, das wir heute ausbauen.
    Nenne die Adresse nur, wenn sich der Browser nicht geöffnet hat. **Beim ersten Mal fehlen dir in dieser Sitzung noch
    die Werkzeuge**, weil die Verbindung erst jetzt eingerichtet wurde. Bitte deshalb genau einen Schritt, ohne
-   Fachwörter und ohne Pfade: „Öffne bitte in der Claude-App eine neue Code-Sitzung im Ordner pfefferminzia-reworked.
+   Fachwörter und ohne Pfade: „Öffne bitte in der Claude-App eine neue Code-Sitzung im Ordner pfefferminzia.
    Entferne vor der ersten Nachricht unter dem Eingabefeld (neben dem Ordnernamen) das Häkchen bei Worktree und schreibe
    dann ‚weiter mit Drill 6‘. Wenn die App fragt, ob du diesem Ordner und den Werkzeugen von Pfefferminzia vertraust:
    Ja, beide Male.“

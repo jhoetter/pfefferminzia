@@ -10,7 +10,7 @@ Versicherungen AG, ihre Kundinnen, Verträge, Schäden und Mails.
 | Thema | Mit Claude arbeiten (AI Augmentation) | Ein agentisches System bauen (Automation) |
 | Leitung | Falk Uebernickel | Johannes Hötter |
 | Drills | 0 bis 5 | 6 bis 10 |
-| Ordner für die Sitzung | `tag1` | Hauptordner `pfefferminzia-reworked` |
+| Ordner für die Sitzung | `tag1` | Hauptordner `pfefferminzia` |
 | Leitfaden für Claude | `tag1/CLAUDE.md` | `CLAUDE.md` |
 | Einstieg | `tag1/START.md` | Abschnitt „So startest du am Dienstag“ unten |
 
@@ -37,14 +37,14 @@ Repository holen lassen und dann eine Sitzung im Ordner `tag1` öffnen.
 
 ## So startest du am Dienstag
 
-1. In der Claude-App eine **neue Code-Sitzung im Ordner `pfefferminzia-reworked`** öffnen (er liegt seit Montag im
+1. In der Claude-App eine **neue Code-Sitzung im Ordner `pfefferminzia`** öffnen (er liegt seit Montag im
    Benutzerordner). Vor der ersten Nachricht unter dem Eingabefeld das Häkchen bei „Worktree“ entfernen.
 2. Schreiben: **„Starte die Kommandozentrale. Ich bin in Drill 6.“**
 3. Claude richtet alles ein und öffnet die Kommandozentrale im Browser. Beim ersten Mal bittet Claude einmal um eine
    neue Sitzung, damit seine Werkzeuge verbunden sind; dort genügt „weiter mit Drill 6“.
 
 Wer am Montag nicht dabei war, beginnt in einer Sitzung im Benutzerordner mit: „Klone
-https://github.com/jhoetter/pfefferminzia-reworked in den Ordner pfefferminzia-reworked in meinem Benutzerordner und
+https://github.com/jhoetter/pfefferminzia in den Ordner pfefferminzia in meinem Benutzerordner und
 starte die Kommandozentrale. Ich bin in Drill 6.“
 
 ## Der Dienstag in fünf Drills

@@ -55,10 +55,10 @@ Am Workshop-Gerät, **bevor es losgeht** (so fallen Probleme früh auf):
    auf. Zeigt das WLAN eine Anmeldeseite, melde dich dort an.
 2. **Claude-App öffnen.** Du bist angemeldet? Dann erscheint dein Konto, und du
    siehst oben den Reiter **„Code“**.
-3. **Systemcheck, falls der Ordner `pfefferminzia-reworked` schon auf deinem
+3. **Systemcheck, falls der Ordner `pfefferminzia` schon auf deinem
    Gerät liegt.** Öffne ein Terminal (siehe `docs/INSTALL_WINDOWS.md` bzw.
    `docs/INSTALL_MAC.md`, Abschnitt „Das Terminal öffnen“). Im Ordner
-   `pfefferminzia-reworked`:
+   `pfefferminzia`:
 
    ```
    python check.py
@@ -76,7 +76,7 @@ Reiter „Code“ siehst und dein Handy für einen eventuellen Anmeldecode zur H
 hast. Lief der Systemcheck, endet er ohne FEHLER.
 
 **Bereit am Dienstag, wenn:** dasselbe gilt und der Ordner
-`pfefferminzia-reworked` vom Montag noch in deinem Benutzerordner liegt. Warst
+`pfefferminzia` vom Montag noch in deinem Benutzerordner liegt. Warst
 du am Montag nicht dabei, holt Claude ihn am Dienstag mit dem ersten Satz.
 
 ## Wenn etwas nicht klappt
@@ -96,7 +96,7 @@ Einstieg mit dem ersten Satz findest du in `tag1/START.md`. Die App fragt,
 **ob du dem Ordner vertraust**, und Claude fragt, bevor es einen Befehl
 ausführt. Lies die Frage und erlaube sie.
 
-**Am Dienstag** öffnest du eine neue Sitzung im Ordner `pfefferminzia-reworked`
+**Am Dienstag** öffnest du eine neue Sitzung im Ordner `pfefferminzia`
 (nicht `tag1`). Entferne vor der ersten Nachricht das Häkchen **„Worktree“**
 unter dem Eingabefeld und schreibe: „Starte die Kommandozentrale. Ich bin in
 Drill 6.“ Die App stellt zwei Rückfragen: **„Vertraust du diesem Ordner?“** und

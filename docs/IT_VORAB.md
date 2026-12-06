@@ -4,7 +4,7 @@ Dieses Dokument richtet sich an die IT. Die Kurzfassung auf einer Seite steht in
 beschreibt, was die Geräte der Teilnehmenden und das WLAN für die beiden Übungstage des Pfefferminzia-Workshops brauchen:
 **Montag (Tag 1, Drills 0 bis 5)** arbeiten die Teilnehmenden mit Claude an einem Übungsdatensatz im Unterordner `tag1`,
 **Dienstag (Tag 2, Drills 6 bis 10)** bauen sie ein agentisches System mit der „Kommandozentrale“, einer Webseite auf dem
-eigenen Gerät. Beide Tage nutzen dieselben Geräte, dieselbe Software und denselben Ordner `pfefferminzia-reworked`; das
+eigenen Gerät. Beide Tage nutzen dieselben Geräte, dieselbe Software und denselben Ordner `pfefferminzia`; das
 Profil sollte also über Nacht erhalten bleiben. Folgt ein dritter Tag mit eigenen Fällen der Teilnehmenden (Mittwoch),
 gilt für ihn dasselbe: gleiche Geräte, gleiches Profil, gleiches Netz. Das Dokument ist bewusst kurz und enthält eine Checkliste zum Abhaken.
 „Wir“ ist hier die Kursleitung.
@@ -27,7 +27,7 @@ ist ein erfundenes Unternehmen.
 | --- | --- | --- |
 | **Software für den eigenen Benutzer installieren** (ohne Administratorrechte) | Python und Git lassen sich pro Benutzer installieren, die Claude-App ebenfalls (zu prüfen) | **Besser:** Die IT installiert Python (ab 3.9, empfohlen 3.12, für alle Benutzer, „Add to PATH“), Git for Windows und die Claude-App **vorab** auf den Geräten. Dann entfällt der Installationsteil für die Teilnehmenden. |
 | **Programme aus dem Benutzerprofil ausführen** (`%LocalAppData%\Programs\...`) | Die Benutzer-Installation legt Python und Git dorthin | Bei **AppLocker/WDAC**-Regeln, die nur `Program Files` erlauben, läuft eine Benutzer-Installation **nicht**. Dann vorab für alle installieren (siehe oben). |
-| **Schreibrecht im Benutzerprofil** | Der Ordner liegt unter `C:\Users\<Name>\pfefferminzia-reworked` (Mac: `~/pfefferminzia-reworked`), darin der lokale Stand `.data` mit einer SQLite-Datei und am Montag die Ergebnisse unter `tag1/meine-ergebnisse` | – |
+| **Schreibrecht im Benutzerprofil** | Der Ordner liegt unter `C:\Users\<Name>\pfefferminzia` (Mac: `~/pfefferminzia`), darin der lokale Stand `.data` mit einer SQLite-Datei und am Montag die Ergebnisse unter `tag1/meine-ergebnisse` | – |
 | **Skripte (Python, `.py`) dürfen laufen** | `check.py`, die Kommandozentrale (`pfefferminzia.py`) und die Auswertungen vom Montag sind Python-Skripte. Die Claude-App startet außerdem `pfefferminzia.py` als Unterprozess, um ihre Werkzeuge zu verbinden (kein Netzwerk, nur Standard-Ein- und -Ausgabe) | Freigabe oder Vorab-Installation |
 | **Lokaler Webserver auf 127.0.0.1** (Dienstag: Port 3006, bei Belegung der nächste freie) | Die Kommandozentrale ist eine Webseite auf dem eigenen Gerät. Sie bindet nur an 127.0.0.1 und baut keine Verbindung ins Netz auf | Die lokale Firewall darf Loopback nicht blockieren. Ein eingehender Port wird nicht gebraucht. |
 | **Montag: optionaler Webserver auf Port 8137** | Nur auf Wunsch zeigt Claude Ergebnisseiten über den einfachen Webserver von Python; im Normalfall werden die Seiten direkt als Datei geöffnet | Er ist wie die Kommandozentrale an 127.0.0.1 gebunden und nur vom eigenen Gerät aus erreichbar. Es ist keine Freigabe in der Firewall nötig |
@@ -58,7 +58,7 @@ Bitte **vollständig mit Unterdomains** freigeben (Wildcard), wo angegeben.
 | --- | --- | --- |
 | `claude.ai` | Anmeldung, Claude-App und Reiter „Code“ | sicher |
 | `api.anthropic.com` | Claude-Modellzugriff | sicher |
-| `github.com` | Repo klonen (`https://github.com/jhoetter/pfefferminzia-reworked`, rund 30 MB) | sicher |
+| `github.com` | Repo klonen (`https://github.com/jhoetter/pfefferminzia`, rund 30 MB) | sicher |
 | `codeload.github.com` | ZIP-Download des Repos | wahrscheinlich |
 | `raw.githubusercontent.com` | einzelne Dateien | wahrscheinlich, evtl. nicht nötig |
 | `objects.githubusercontent.com`, `release-assets.githubusercontent.com` | Release-Dateien (Git for Windows) | wahrscheinlich: GitHub hat die Hosts für Release-Downloads geändert |
@@ -83,7 +83,7 @@ einfachste Lösung, falls eure Richtlinie das zulässt.
 echten E-Mails: Alle Mails im Workshop sind Übungsmails in der Kommandozentrale, ohne Postfach, Passwort oder Schlüssel.
 Netz braucht es nur für Claude selbst und einmal für das Klonen von GitHub.
 
-Zum Nachprüfen: `python check.py --netz` im Ordner `pfefferminzia-reworked` testet die Erreichbarkeit von `github.com`,
+Zum Nachprüfen: `python check.py --netz` im Ordner `pfefferminzia` testet die Erreichbarkeit von `github.com`,
 `claude.ai`, `api.anthropic.com`, `www.python.org` und `git-scm.com` und zeigt, ob ein Proxy eingestellt ist.
 
 ## 3. Proxy, TLS-Inspektion, Anmeldeseite
@@ -130,7 +130,7 @@ vorher, damit Freigaben noch möglich sind:
 3. `python check.py` ausführen (Mac: `python3 check.py`); Ergebnis und Support-Code festhalten.
 4. In der Claude-App anmelden, Reiter „Code“ öffnen.
 5. Montag anspielen: Sitzung im Ordner `tag1` öffnen und den Anfang von Drill 0 durchgehen (Einstieg in `tag1/START.md`).
-6. Dienstag anspielen: Sitzung im Ordner `pfefferminzia-reworked` öffnen, die Kommandozentrale starten und einen Durchlauf von Drill 6 machen.
+6. Dienstag anspielen: Sitzung im Ordner `pfefferminzia` öffnen, die Kommandozentrale starten und einen Durchlauf von Drill 6 machen.
 7. Alles Blockierte im Proxy- oder Firewall-Protokoll notieren und freigeben.
 
 ## 6. Checkliste zum Abhaken

@@ -108,7 +108,7 @@ class Git(unittest.TestCase):
         self.assertEqual(ok.status, check.OK)
 
     def test_netzlaufwerk_ist_pfad_warnung(self):
-        probleme = check.pfad_probleme("\\\\server\\freigabe\\pfefferminzia-reworked", env={}, home="C:/Users/x", plattform="win32")
+        probleme = check.pfad_probleme("\\\\server\\freigabe\\pfefferminzia", env={}, home="C:/Users/x", plattform="win32")
         self.assertTrue(any("Netzlaufwerk" in p for p in probleme), probleme)
 
     def test_git_startet_nicht(self):
@@ -130,37 +130,37 @@ class Pfad(unittest.TestCase):
     HOME = "C:\\Users\\mira"
 
     def test_guter_pfad(self):
-        self.assertEqual(check.pfad_probleme("C:\\Users\\mira\\pfefferminzia-reworked", {}, self.HOME, "win32"), [])
-        self.assertEqual(check.pruefe_pfad("C:\\Users\\mira\\pfefferminzia-reworked", {}, self.HOME, "win32").status, check.OK)
+        self.assertEqual(check.pfad_probleme("C:\\Users\\mira\\pfefferminzia", {}, self.HOME, "win32"), [])
+        self.assertEqual(check.pruefe_pfad("C:\\Users\\mira\\pfefferminzia", {}, self.HOME, "win32").status, check.OK)
 
     def test_onedrive_im_pfad(self):
-        p = check.pfad_probleme("C:\\Users\\mira\\OneDrive - Firma\\pfefferminzia-reworked", {}, self.HOME, "win32")
+        p = check.pfad_probleme("C:\\Users\\mira\\OneDrive - Firma\\pfefferminzia", {}, self.HOME, "win32")
         self.assertTrue(any("OneDrive" in t for t in p))
 
     def test_onedrive_ueber_umgebungsvariable(self):
         env = {"OneDrive": "D:\\Sync"}
-        p = check.pfad_probleme("D:\\Sync\\Projekte\\pfefferminzia-reworked", env, self.HOME, "win32")
+        p = check.pfad_probleme("D:\\Sync\\Projekte\\pfefferminzia", env, self.HOME, "win32")
         self.assertTrue(any("OneDrive" in t for t in p))
 
     def test_leerzeichen(self):
-        p = check.pfad_probleme("C:\\Users\\mira\\Meine Ordner\\pfefferminzia-reworked", {}, self.HOME, "win32")
+        p = check.pfad_probleme("C:\\Users\\mira\\Meine Ordner\\pfefferminzia", {}, self.HOME, "win32")
         self.assertTrue(any("Leerzeichen" in t for t in p))
 
     def test_umlaut(self):
-        p = check.pfad_probleme("C:\\Users\\mira\\Übung\\pfefferminzia-reworked", {}, self.HOME, "win32")
+        p = check.pfad_probleme("C:\\Users\\mira\\Übung\\pfefferminzia", {}, self.HOME, "win32")
         self.assertTrue(any("Sonderzeichen" in t for t in p))
 
     def test_schreibtisch_und_dokumente(self):
         for ordner in ("Desktop", "Schreibtisch", "Documents", "Dokumente"):
-            p = check.pfad_probleme("C:\\Users\\mira\\%s\\pfefferminzia-reworked" % ordner, {}, self.HOME, "win32")
+            p = check.pfad_probleme("C:\\Users\\mira\\%s\\pfefferminzia" % ordner, {}, self.HOME, "win32")
             self.assertTrue(any("Schreibtisch" in t for t in p), ordner)
 
     def test_mac_pfad_in_desktop(self):
-        p = check.pfad_probleme("/Users/mira/Desktop/pfefferminzia-reworked", {}, "/Users/mira", "darwin")
+        p = check.pfad_probleme("/Users/mira/Desktop/pfefferminzia", {}, "/Users/mira", "darwin")
         self.assertTrue(p)
 
     def test_warnung_nennt_den_pfad_nicht(self):
-        e = check.pruefe_pfad("C:\\Users\\mira\\OneDrive\\pfefferminzia-reworked", {}, self.HOME, "win32")
+        e = check.pruefe_pfad("C:\\Users\\mira\\OneDrive\\pfefferminzia", {}, self.HOME, "win32")
         self.assertEqual(e.status, check.WARN)
         self.assertNotIn("mira", e.detail + e.hinweis.replace("<du>", ""))
 
@@ -441,7 +441,7 @@ class McpHandshake(unittest.TestCase):
 
 class SupportCode(unittest.TestCase):
     def ergebnisse(self):
-        return [check.Ergebnis(i, check.OK, i, "Pfad C:\\Users\\mira\\pfefferminzia-reworked") for i in check.CHECK_IDS]
+        return [check.Ergebnis(i, check.OK, i, "Pfad C:\\Users\\mira\\pfefferminzia") for i in check.CHECK_IDS]
 
     def test_format(self):
         code = check.support_code(self.ergebnisse(), "Windows", "10", "10.0.22631", (3, 12, 1))

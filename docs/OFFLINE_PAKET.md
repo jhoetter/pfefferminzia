@@ -6,7 +6,7 @@ erreichbar, Git fehlt, viele Geräte laden gleichzeitig). Es ersetzt **nicht**
 die Internetverbindung zu Claude: Die Claude-App braucht an beiden Tagen Zugang
 zu `claude.ai` und `api.anthropic.com`.
 
-Die ZIP-Datei im Paket enthält den ganzen Ordner `pfefferminzia-reworked`, also
+Die ZIP-Datei im Paket enthält den ganzen Ordner `pfefferminzia`, also
 das Material für **Montag** (Unterordner `tag1`) und für **Dienstag**
 (Kommandozentrale). Ein Paket reicht für beide Tage.
 
@@ -22,7 +22,7 @@ Alles liegt in einem Ordner **`pfefferminzia-offline`** auf mehreren USB-Sticks
 | `git-windows-x64.exe` | Git for Windows, „64-bit Setup“ | git-scm.com/download/win | ________ |
 | `Claude-Windows.exe` | Claude-App für Windows | claude.ai/download | ________ |
 | `Claude-Mac.dmg` | Claude-App für Mac | claude.ai/download | ________ |
-| `pfefferminzia-reworked.zip` | Repo-Stand (ohne `.git`), mit Ordner `pfefferminzia-reworked/` | selbst erzeugt (unten) | Commit ________ |
+| `pfefferminzia.zip` | Repo-Stand (ohne `.git`), mit Ordner `pfefferminzia/` | selbst erzeugt (unten) | Commit ________ |
 | `SHA256SUMS.txt` | Prüfsummen aller Dateien | selbst erzeugt | ________ |
 | `LIESMICH.txt` | Kurzanleitung (Verweis auf `docs/INSTALL_*.md`, die als Ordner `docs/` mitliegen) | – | – |
 
@@ -52,11 +52,11 @@ kein npm, also auch keine Pakete dafür.
 
 1. [ ] Aktuellen Stand von `main` ziehen, Prüfszenarien laufen lassen
    (`python -m unittest discover -s tests`) und `python check.py --offline`.
-2. [ ] Repo-ZIP bauen, **mit** Ordner `pfefferminzia-reworked/` darin (so
+2. [ ] Repo-ZIP bauen, **mit** Ordner `pfefferminzia/` darin (so
    entpackt es sich ohne doppelte Verschachtelung). Im Ordner des Repos:
 
    ```
-   git archive --format=zip --prefix=pfefferminzia-reworked/ -o pfefferminzia-reworked.zip HEAD
+   git archive --format=zip --prefix=pfefferminzia/ -o pfefferminzia.zip HEAD
    ```
 
    Die Datei wird rund 13 MB groß, entpackt sind es rund 30 MB; der größte
@@ -85,11 +85,11 @@ kein npm, also auch keine Pakete dafür.
 3. `git-windows-x64.exe` starten: überall **Next**, beim Editor
    **„Use Notepad“** wählen.
 4. `Claude-Windows.exe` starten, anmelden (Internet nötig).
-5. `pfefferminzia-reworked.zip` in den Benutzerordner `C:\Users\<du>` kopieren,
+5. `pfefferminzia.zip` in den Benutzerordner `C:\Users\<du>` kopieren,
    **Rechtsklick → Alle extrahieren…**, als Ziel `C:\Users\<du>` eintragen
    (Windows schlägt einen Unterordner vor: den Zusatz am Ende löschen). Es
-   entsteht `C:\Users\<du>\pfefferminzia-reworked`.
-6. Neues Terminal öffnen: `cd pfefferminzia-reworked`, dann `python check.py`.
+   entsteht `C:\Users\<du>\pfefferminzia`.
+6. Neues Terminal öffnen: `cd pfefferminzia`, dann `python check.py`.
 7. Weiter wie in `docs/INSTALL_WINDOWS.md`, **Schritt 6**. Den Satz zum Klonen
    lässt du weg: Der Ordner liegt schon da.
 
@@ -101,9 +101,9 @@ kein npm, also auch keine Pakete dafür.
    und installieren. Das bringt Python, aber kein Git, und verlangt in der
    Regel ein Administrator-Kennwort.
 2. `Claude-Mac.dmg` öffnen, App nach „Programme“ ziehen, öffnen, anmelden.
-3. `pfefferminzia-reworked.zip` in den Benutzerordner kopieren und doppelklicken.
-   Es entsteht `~/pfefferminzia-reworked`.
-4. Terminal: `cd ~/pfefferminzia-reworked`, dann `python3 check.py`.
+3. `pfefferminzia.zip` in den Benutzerordner kopieren und doppelklicken.
+   Es entsteht `~/pfefferminzia`.
+4. Terminal: `cd ~/pfefferminzia`, dann `python3 check.py`.
 5. Weiter wie in `docs/INSTALL_MAC.md`, **Schritt 5**. Den Satz zum Klonen
    lässt du weg: Der Ordner liegt schon da.
 

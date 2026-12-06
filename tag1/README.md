@@ -7,7 +7,7 @@ Material für Tag 1 (Montag, Falk Uebernickel, Drills 0 bis 5) eines dreitägige
 ## So öffnen
 
 - Die Claude-App (Reiter «Code») **im Ordner `tag1` selbst** öffnen, nicht im Repository darüber. Nur dann gelten `tag1/CLAUDE.md` und `tag1/.claude/settings.json`.
-- Laden (Drill 0, Etappe 1): Claude klont in einer Sitzung im Benutzerordner das Repository nach `<Benutzerordner>/pfefferminzia-reworked` (Windows: `%USERPROFILE%\pfefferminzia-reworked`; nicht Desktop, nicht OneDrive) mit dem Satz «Klone https://github.com/jhoetter/pfefferminzia-reworked in den Ordner pfefferminzia-reworked in meinem Benutzerordner und öffne den Ordner tag1.» Danach eine neue Sitzung im Unterordner `tag1`. Ein GitHub-Konto ist nicht nötig.
+- Laden (Drill 0, Etappe 1): Claude klont in einer Sitzung im Benutzerordner das Repository nach `<Benutzerordner>/pfefferminzia` (Windows: `%USERPROFILE%\pfefferminzia`; nicht Desktop, nicht OneDrive) mit dem Satz «Klone https://github.com/jhoetter/pfefferminzia in den Ordner pfefferminzia in meinem Benutzerordner und öffne den Ordner tag1.» Danach eine neue Sitzung im Unterordner `tag1`. Ein GitHub-Konto ist nicht nötig.
 - Voraussetzungen: die Claude-App, Git (zum Klonen) und Python ab 3.9, nur mit seiner Standardbibliothek. Für das PDF in Drill 5 Chrome oder Edge, für Drill 4 auf Wunsch Obsidian (es geht auch ohne). Es wird nichts installiert, und das Material selbst braucht nach dem Klonen kein Internet.
 
 ## Aufbau
