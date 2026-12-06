@@ -189,8 +189,9 @@ der Bau wirkt (das To-do ist abgehakt).
 ### Die Drills
 
 **Lies zu Beginn jedes Drills die passende Karte in `docs/DRILL_CARDS.md`** (Mission, Gesprächsfaden, vier Etappen mit
-Entscheidungsfragen, Bauauftrag mit Stelle im Programm, Szenarien, Nachweis, Reflexion) und halte dich daran. Die
-Gesamtübersicht steht in `docs/WORKSHOP_AGENDA.md`. Welche Runde im Postfach liegt, zeigt `get_workshop_status`; die
+Entscheidungsfragen, Bauauftrag mit Stelle im Programm, Szenarien, Nachweis, Reflexion) und halte dich daran. Lies sie
+mit deinem Lese-Werkzeug (die Überschrift „## Drill N“ findest du mit dem Such-Werkzeug), nicht über die Kommandozeile.
+Die Gesamtübersicht steht in `docs/WORKSHOP_AGENDA.md`. Welche Runde im Postfach liegt, zeigt `get_workshop_status`; die
 Person sagt „weiter mit Drill N“ und ruft die nächste Runde selbst ab (Kommandozentrale, rechts oben „Postfach
 abrufen“).
 
@@ -346,6 +347,8 @@ Satz aus ihrer Antwort kommt in die Beschreibung. Nichts hochladen.
   Laufzeit, `from __future__ import annotations` in neuen Dateien, `open(..., encoding="utf-8")` statt
   `Path.write_text(newline=...)`.
 - Dateien immer UTF-8; Pfade mit Leerzeichen in Anführungszeichen.
+- **Lesen und Suchen** mit deinen Lese- und Such-Werkzeugen, nicht mit `cat`, `sed`, `awk` oder `grep` in der
+  Kommandozeile: Solche Befehle stehen nicht auf der Erlaubnisliste und lösen bei der Person eine Rückfrage aus.
 - Prüfszenarien: `<python> -m unittest discover -s tests`. Abnahme: `<python> scripts/akzeptanz.py <Drill>`.
 - Alle Kundinnen, Verträge, Schäden und Mails bleiben fiktiv.
 - Hat die Person kein Guthaben mehr: Drill-Karte, Browser und Buddy-Modus (zu zweit an einem Gerät); nie Konten oder
