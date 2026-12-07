@@ -22,7 +22,7 @@ Ein Deck lässt sich auch direkt aufrufen: `index.html?deck=<Name>`.
 | `abschluss` | 16:45 Whiteboard | 3 |
 | `anhang` | Reserve-Runden, Whiteboard-Themen (nur Lehrperson) | 10 |
 | `mittwoch` | Mittwoch 08:30 bis 10:00: Fragen und eigene Fälle | 12 |
-| `agentisch` | Separater Vortrag „Jede Aufgabe zuerst agentisch“ | 34 |
+| `agentisch` | Vortrag „Jede Aufgabe zuerst agentisch“ (Zahlen Stand November 2026), endet mit dem Start in Drill 6 | 37 |
 
 - Pfeiltasten blättern, `S` öffnet die Referentenansicht mit den Notizen, `F` Vollbild, `Esc` die Übersicht.
 - Jedes Drill-Deck endet mit Folien, die nur die Lehrperson braucht (gemeinsame Runden, „Reserve“).

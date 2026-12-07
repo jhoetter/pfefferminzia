@@ -465,13 +465,13 @@
     .filter(id => !handout || !(id.startsWith('Reserve') || id.startsWith('Anhang')))
     .map(id => allSlides.find(slide => slide.id === id))
     .filter(Boolean);
-  document.title = `Pfefferminzia · ${deckName === 'agentisch' ? 'Agentisch arbeiten' : deckName === 'gesamt' || !deckIds[deckName] ? 'Gesamtkontext' : deckName}`;
+  document.title = deckName === 'agentisch' ? 'AI Studio HSG · Jede Aufgabe zuerst agentisch' : `Pfefferminzia · ${deckName === 'gesamt' || !deckIds[deckName] ? 'Gesamtkontext' : deckName}`;
   const footerLabel = deckName === 'agentisch'
-    ? 'Arbeiten in agentischen Teams · Johannes Hötter'
+    ? 'Jede Aufgabe zuerst agentisch · Johannes Hötter · AI Studio HSG · Di 08.12.2026'
     : 'AI Studio and the Future of Work · Insurance Edition · Johannes Hötter';
 
   function render(slide, index) {
-    const bubbleText = slide.avatarBubble || (slide.id === 'AgentischTitel' ? 'Hi, ich bin Johannes.' : slide.study ? 'Nur dieser Drill. Versprochen.' : '');
+    const bubbleText = slide.avatarBubble || (slide.id === 'AgentischTitel' ? 'Moin, ich bin Johannes.' : slide.study ? 'Nur dieser Drill. Versprochen.' : '');
     const avatar = johannesAvatar && (slide.cover || slide.avatar || slide.id.endsWith('Start') || slide.id === 'AgentischBruecke')
       ? `<div class="day-avatar-sticker ${slide.cover ? 'cover' : ''}">${johannesAvatar}${bubbleText ? `<div class="day-avatar-bubble">${bubbleText}</div>` : ''}</div>`
       : '';
