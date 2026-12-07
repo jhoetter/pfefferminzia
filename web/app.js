@@ -31,6 +31,7 @@ const ICONS = {
   folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   alert: '<path d="M12 4 3 20h18z"/><path d="M12 10v4M12 17h.01"/>',
   sort: '<path d="M4 7h10M4 12h7M4 17h4M17 6v12M14 15l3 3 3-3"/>',
+  back: '<path d="m15 6-6 6 6 6"/>',
 };
 
 function icon(name, size) {
@@ -72,6 +73,8 @@ const fmtTime = s => (s ? parseIso(s).toLocaleString("de-DE", { day: "numeric", 
 const hhmm = s => (s ? parseIso(s).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : "");
 const senderName = v => (v || "").replace(/<.*>/, "").trim() || v || "";
 const senderMail = v => ((v || "").match(/<(.*)>/) || [, ""])[1];
+/* Mailadresse, die in schmalen Spalten vor dem @ umbricht statt mitten im Wort */
+const umbrechbar = adr => (adr && adr.includes("@") ? [adr.slice(0, adr.indexOf("@")), h("wbr"), adr.slice(adr.indexOf("@"))] : adr);
 const initials = v => senderName(v).split(/[\s.@-]+/).filter(Boolean).slice(0, 2).map(p => p[0].toUpperCase()).join("") || "?";
 const fallNr = id => "#" + id; // Nummer eines To-dos (intern: Fall)
 const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
@@ -114,7 +117,9 @@ const rundeName = w => {
 };
 
 /* Übungsuhr: Zeiten der Übungswelt, nicht der Systemuhr */
-const uhrText = () => (S && S.jetzt ? fmtDateShort(S.jetzt) + " · " + hhmm(S.jetzt) : "");
+const uhrText = () => (S && S.jetzt ? parseIso(S.jetzt).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) + " · " + hhmm(S.jetzt) : "");
+const fmtKurz = s => (s ? fmtDateShort(s) + " · " + hhmm(s) : "–"); // Datum und Uhrzeit für Tabellen
+const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 function restzeit(sendeAm) {
   if (!sendeAm || !S || !S.jetzt) return "";
   const min = Math.round((parseIso(sendeAm) - parseIso(S.jetzt)) / 60000);
@@ -201,14 +206,22 @@ function closePanel() { location.hash = closePanelHref(); }
 /* ---------- Bausteine ---------- */
 const col = (...kids) => h("div", { class: "col" }, kids);
 
+/* Ansichten mit Liste links und Detail rechts. In schmalen Fenstern zeigt die Kommandozentrale nur eines von beiden;
+   dann führt der Zurück-Link oben links zur Liste. */
+const LISTEN = { eingang: "Eingang", faelle: "To-dos", freigaben: "Freigaben", fenster: "Eingriffsfenster", postausgang: "Postausgang" };
+
 function topbar(crumbs, ...actions) {
+  const r = parseRoute();
+  const back = r.id && LISTEN[r.view] ? h("a", { class: "back", href: href(r.view), title: "Zurück zur Liste" }, icon("back"), LISTEN[r.view]) : null;
   return h("div", { class: "topbar" },
+    back,
     h("div", { class: "crumbs" }, crumbs.map((c, i) => [i ? h("span", { class: "sep" }, "›") : null, i === crumbs.length - 1 ? h("strong", {}, c) : h("span", {}, c)])),
-    h("div", { class: "spacer" }),
-    actions,
-    uhrMenu(),
-    h("button", { class: "btn ghost", title: "Suchen und springen", onclick: openPalette }, icon("search"), "Suchen", h("span", { class: "kbd" }, "⌘K")),
-    h("button", { class: "btn", onclick: openPostfach }, icon("sync"), "Postfach abrufen"));
+    h("div", { class: "top-actions page-actions" }, actions),
+    h("div", { class: "top-actions global-actions" },
+      uhrMenu(),
+      h("button", { class: "btn ghost", title: "Suchen und springen (" + (MAC ? "⌘K" : "Strg+K") + ")", "aria-label": "Suchen", onclick: openPalette },
+        icon("search"), h("span", { class: "roomy-only" }, "Suchen"), h("span", { class: "kbd roomy-only" }, MAC ? "⌘K" : "Strg K")),
+      h("button", { class: "btn", title: "Postfach abrufen", onclick: openPostfach }, icon("sync"), h("span", {}, "Postfach", h("span", { class: "wide-only" }, " abrufen")))));
 }
 
 function uhrMenu() {
@@ -237,6 +250,10 @@ function splitView(listChildren, detail, emptyIcon, emptyText) {
     detail || h("div", { class: "detail" }, emptyState(emptyIcon || "inbox", emptyText || "Wähle links einen Eintrag.")));
 }
 
+/* Zwei Zeilen eines Listeneintrags: Titel (rechts z. B. die Uhrzeit), darunter Herkunft oder Stand (rechts z. B. die Sparte) */
+const zeile = (titel, rechts) => h("span", { class: "row-line" }, h("span", { class: "row-title" }, titel), rechts || null);
+const unterzeile = (text, rechts) => h("span", { class: "row-line" }, h("span", { class: "row-sub" }, text), rechts || null);
+
 function groupBy(items, keyFn) {
   const m = new Map();
   items.forEach(i => { const k = keyFn(i); if (!m.has(k)) m.set(k, []); m.get(k).push(i); });
@@ -248,7 +265,7 @@ const kundeLink = (id, name) => (id ? h("a", { href: panelHref("k", id) }, name 
 const vertragLink = id => (id ? h("a", { href: panelHref("v", id) }, id) : "–");
 const fact = (label, value, sub) => h("div", { class: "fact" }, h("div", { class: "fact-label" }, label), h("div", { class: "fact-value" }, value), h("div", { class: "fact-sub" }, sub || " "));
 const kv = rows => h("dl", { class: "kv" }, rows.filter(Boolean).map(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]));
-const tabelle = (heads, rows) => h("table", {}, h("thead", {}, h("tr", {}, heads.map(t => h("th", {}, t)))), h("tbody", {}, rows));
+const tabelle = (heads, rows) => h("div", { class: "table-wrap" }, h("table", {}, h("thead", {}, h("tr", {}, heads.map(t => h("th", {}, t)))), h("tbody", {}, rows)));
 
 /* Mailtext lesbar machen: harte Zeilenumbrüche im Absatz entfernen, Listen und Fettdruck zeigen, Grußformeln behalten. */
 function mailText(text) {
@@ -324,13 +341,14 @@ function buildShell() {
     nav.append(lab);
     items.forEach(([key, text, ic, count, hot, cap]) => {
       const c = h("span", { class: "count" });
-      const a = h("a", { class: "nav-item", href: "#/" + key, hidden: !!cap }, icon(ic), text, c);
+      // Weiche Trennstellen: In der schmalen Leiste bricht „Eingriffs-fenster“ sauber um, sonst sieht man sie nicht.
+      const a = h("a", { class: "nav-item", href: "#/" + key, title: text, hidden: !!cap }, icon(ic), h("span", { class: "nav-text" }, text.replace("Eingriffsfenster", "Eingriffs­fenster").replace("Postausgang", "Post­ausgang")), c);
       navEls[key] = { a, c, count, hot, cap, lab };
       nav.append(a);
     });
   });
   const logo = h("picture", {}, h("source", { srcset: "logo-hell.svg", media: "(prefers-color-scheme: dark)" }), h("img", { src: "logo.svg", alt: "Pfefferminzia" }));
-  const brand = h("div", { class: "brand" }, h("a", { href: "#/eingang", title: "Pfefferminzia" }, logo));
+  const brand = h("div", { class: "brand" }, h("a", { href: "#/eingang", title: "Pfefferminzia" }, logo, h("img", { class: "brand-mark", src: "favicon.svg", alt: "Pfefferminzia" })));
   const foot = h("div", { class: "sidebar-foot" },
     h("div", { class: "foot-line" }, h("span", { class: "dot" }), h("span", { id: "foot-stand" }, "…")),
     h("div", { class: "foot-note" }, "Übungsdaten: alles erfunden."));
@@ -394,8 +412,9 @@ async function viewEingang(r) {
       const unread = !x.gelesen && x.id !== r.id;
       rows.push(h("a", { class: "row" + (x.id === r.id ? " active" : "") + (unread ? " unread" : ""), href: href("eingang", x.id) },
         h("span", { class: "unread-dot" + (unread ? "" : " off") }),
-        h("span", { class: "row-main" }, h("span", { class: "row-title" }, x.betreff), h("span", { class: "row-sub" }, senderName(x.von) + " · " + (TYPEN[x.typ] || [x.typ])[0])),
-        sparteChip(x.sparte, x.typ) || h("span", { class: "row-sub" }, hhmm(x.empfangen))));
+        h("span", { class: "row-main" },
+          zeile(x.betreff, h("span", { class: "row-time" }, hhmm(x.empfangen))),
+          unterzeile(senderName(x.von) + " · " + (TYPEN[x.typ] || [x.typ])[0], sparteChip(x.sparte, x.typ)))));
     });
   });
   let detail = null;
@@ -414,12 +433,13 @@ async function viewEingang(r) {
         messageBlock(m)),
       h("aside", { class: "props" },
         h("div", { class: "prop-group", style: "margin-top: 0" }, "Eigenschaften"),
-        prop("Typ", typChip(m.typ)), prop("Von", senderName(m.von)), prop("Adresse", senderMail(m.von) || "–"), prop("Empfangen", fmtTime(m.empfangen)),
+        prop("Typ", typChip(m.typ)), prop("Von", senderName(m.von)), prop("Adresse", umbrechbar(senderMail(m.von)) || "–"), prop("Empfangen", fmtTime(m.empfangen)),
         prop("To-do", m.fall_id ? h("a", { href: href("faelle", m.fall_id) }, "To-do " + fallNr(m.fall_id)) : "noch keins"),
         sparteBox(m))));
   }
-  const sortBtn = faehig("fenster") ? h("button", { class: "btn", title: "Lässt die Regel des Programms über alle noch nicht einsortierten Mails laufen", onclick: vorsortierenLassen },
-    icon("sort"), "Vorsortierung" + (S.unsortiert ? " (" + S.unsortiert + " offen)" : "")) : null;
+  const sortBtn = faehig("fenster") ? h("button", { class: "btn", title: "Vorsortierung: Lässt die Regel des Programms über alle noch nicht einsortierten Mails laufen"
+    + (S.unsortiert ? " (" + S.unsortiert + " offen)" : ""), onclick: vorsortierenLassen },
+    icon("sort"), "Vorsortierung", S.unsortiert ? h("span", { class: "btn-count", title: S.unsortiert + " offen" }, String(S.unsortiert)) : null) : null;
   const list = msgs.length ? rows : [emptyState("inbox", "Noch keine Nachrichten. Rufe das Postfach ab.", h("button", { class: "btn primary", onclick: openPostfach }, icon("sync"), "Postfach abrufen"))];
   return col(topbar(m ? ["Arbeitskorb", "Eingang", m.id] : ["Arbeitskorb", "Eingang"], sortBtn, action), splitView(list, detail, "inbox", "Wähle links eine Nachricht."));
 }
@@ -438,9 +458,9 @@ async function viewFaelle(r) {
     if (!items.length) return;
     rows.push(h("div", { class: "group" }, label + " · " + items.length));
     items.forEach(f => rows.push(h("a", { class: "row" + (String(f.id) === r.id ? " active" : "") + (f.offene_aufgaben ? "" : " row-done"), href: href("faelle", f.id) },
-      h("span", { class: "check" + (f.offene_aufgaben ? "" : " on") }), h("span", { class: "row-id" }, fallNr(f.id)),
-      h("span", { class: "row-main" }, h("span", { class: "row-title" }, f.titel), h("span", { class: "row-sub" }, stand(f))),
-      f.sparte && SPARTEN[f.sparte] ? chip(SPARTEN[f.sparte][0], SPARTEN[f.sparte][1]) : null)));
+      h("span", { class: "check" + (f.offene_aufgaben ? "" : " on") }),
+      h("span", { class: "row-main" }, zeile(f.titel),
+        unterzeile([h("span", { class: "row-num" }, fallNr(f.id)), " · ", stand(f)], f.sparte && SPARTEN[f.sparte] ? chip(SPARTEN[f.sparte][0], SPARTEN[f.sparte][1]) : null)))));
   });
   let detail = null;
   if (r.id && /^\d+$/.test(r.id)) {
@@ -716,10 +736,8 @@ async function viewQueue(r, kind) {
   if (!frei) items.sort((a, b) => String(a.sende_am).localeCompare(String(b.sende_am)));
   const row = e => h("a", { class: "row" + (String(e.id) === r.id ? " active" : ""), href: href(kind, e.id) },
     h("span", { class: "status-icon " + (e.status === "zur_freigabe" ? "review" : e.status === "freigegeben" ? "done" : "scheduled") }),
-    h("span", { class: "row-id" }, fallNr(e.fall_id)),
-    h("span", { class: "row-main" }, h("span", { class: "row-title" }, e.betreff), h("span", { class: "row-sub" }, "an " + (e.kunde_name || e.an)
-      + (e.entscheidung ? " · " + e.entscheidung.ergebnis_text : ""))),
-    frei ? null : h("span", { class: "countdown" }, restzeit(e.sende_am)));
+    h("span", { class: "row-main" }, zeile(e.betreff, frei ? null : h("span", { class: "countdown" }, restzeit(e.sende_am))),
+      unterzeile([h("span", { class: "row-num" }, fallNr(e.fall_id)), " · an " + (e.kunde_name || e.an) + (e.entscheidung ? " · " + e.entscheidung.ergebnis_text : "")])));
   const rows = [];
   if (frei) {
     [["zur_freigabe", "Wartet auf Freigabe"], ["freigegeben", "Freigegeben, noch nicht gesendet"]].forEach(([st, label]) => {
@@ -742,8 +760,7 @@ async function viewPostausgang(r) {
   const ps = await api("postausgang");
   const rows = ps.map(p => h("a", { class: "row" + (String(p.id) === r.id ? " active" : ""), href: href("postausgang", p.id) },
     h("span", { class: "status-icon done" }),
-    h("span", { class: "row-main" }, h("span", { class: "row-title" }, p.betreff), h("span", { class: "row-sub" }, "an " + p.an)),
-    h("span", { class: "row-sub" }, hhmm(p.gesendet))));
+    h("span", { class: "row-main" }, zeile(p.betreff, h("span", { class: "row-time" }, hhmm(p.gesendet))), unterzeile("an " + p.an))));
   const sel = ps.find(p => String(p.id) === r.id);
   const detail = sel ? h("div", { class: "detail" }, h("div", { class: "thread" },
     h("h1", {}, sel.betreff),
@@ -795,8 +812,8 @@ async function viewBestand(r) {
     if (meins !== lauf) return; // eine neuere Suche läuft schon
     count.textContent = (q ? plural(d.gesamt, "Treffer", "Treffer") : d.gesamt + " Kundinnen und Kunden") + (d.gesamt > d.treffer.length ? " · die ersten " + d.treffer.length : "");
     tbody.replaceChildren(...(d.treffer.length ? d.treffer.map(k => h("tr", { class: "click", onclick: () => { location.hash = panelHref("k", k.id); } },
-      h("td", { class: "faint mono" }, k.id), h("td", {}, k.name), h("td", { class: "muted" }, k.typ), h("td", {}, [k.ort, k.land].filter(Boolean).join(", ")),
-      h("td", { class: "mono" }, String(k.vertraege)), h("td", { class: "muted" }, k.email || "–"),
+      h("td", { class: "faint mono" }, k.id), h("td", {}, k.name), h("td", { class: "muted opt" }, k.typ), h("td", {}, [k.ort, k.land].filter(Boolean).join(", ")),
+      h("td", { class: "mono" }, String(k.vertraege)), h("td", { class: "muted opt" }, k.email || "–"),
       h("td", {}, k.status === "aktiv" ? h("span", { class: "muted" }, "aktiv") : chip(k.status, "solid-orange"))))
       : [h("tr", {}, h("td", { colspan: 7, class: "muted" }, "Nichts gefunden. Suche nach Name, Kundennummer, E-Mail, Ort oder Vertragsnummer."))]));
   };
@@ -810,7 +827,7 @@ async function viewBestand(r) {
     h("div", { class: "facts" }, fact("Kundinnen und Kunden", String(info.kunden)), fact("Verträge", String(info.vertraege)), fact("Tarifblätter", String(info.tarifblaetter), h("a", { href: "#/tarife" }, "Tarife ansehen")),
       fact("Quelle", "Tag 1", "Ordner " + info.ordner)),
     h("div", { class: "toolbar" }, h("label", { class: "search wide" }, icon("search", 15), input), count),
-    h("table", {}, h("thead", {}, h("tr", {}, ["Nummer", "Name", "Art", "Ort", "Verträge", "E-Mail", "Status"].map(x => h("th", {}, x)))), tbody))));
+    h("div", { class: "table-wrap" }, h("table", {}, h("thead", {}, h("tr", {}, ["Nummer", "Name", "Art", "Ort", "Verträge", "E-Mail", "Status"].map(x => h("th", { class: x === "Art" || x === "E-Mail" ? "opt" : null }, x)))), tbody)))));
 }
 
 async function viewTarife(r) {
@@ -845,7 +862,7 @@ async function viewProtokoll() {
   const body = es.length
     ? tabelle(["Zeit", "Wer", "Was", "To-do"], es.map(e => {
       const [who, cls] = AKTEURE[e.akteur] || [e.akteur, "system"];
-      return h("tr", {}, h("td", { class: "muted mono", style: "white-space:nowrap" }, fmtTime(e.zeit)),
+      return h("tr", {}, h("td", { class: "muted mono", style: "white-space:nowrap" }, fmtKurz(e.zeit)),
         h("td", {}, h("span", { class: "event", style: "padding:0" }, h("span", { class: "pt " + cls }), h("strong", {}, who))),
         h("td", {}, eventText(e)),
         h("td", {}, e.fall_id ? h("a", { href: href("faelle", e.fall_id) }, fallNr(e.fall_id)) : h("span", { class: "faint" }, "–")));
@@ -1087,9 +1104,13 @@ async function doRender(force) {
   const key = r.view + "/" + (r.id || "") + "?" + (r.q.suche || "") + "|" + (r.q.tg || "") + "|" + (r.q.folie || "");
   if (force || key !== lastKey) {
     const sameView = lastKey && lastKey.split("/")[0] === r.view;
-    const listTop = sameView && mainEl.querySelector(".list") ? mainEl.querySelector(".list").scrollTop : 0;
-    const scroller = () => mainEl.querySelector(".thread") || mainEl.querySelector(".page");
-    const threadTop = lastKey === key && scroller() ? scroller().scrollTop : 0;
+    // Scrollpositionen merken: Je nach Fensterbreite scrollt die Liste, der Text, das ganze Detail oder die Seite.
+    const SCROLLER = [".list", ".thread", ".detail-grid", ".props", ".page"];
+    const vorher = {};
+    SCROLLER.forEach(sel => {
+      const el = mainEl.querySelector(sel);
+      if (el && el.scrollTop && (sel === ".list" ? sameView : lastKey === key)) vorher[sel] = el.scrollTop;
+    });
     Object.entries(navEls).forEach(([k, n]) => n.a.classList.toggle("active", k === (NAV_FUER[r.view] || r.view)));
     await refreshStatus();
     let node;
@@ -1101,9 +1122,7 @@ async function doRender(force) {
       catch (e) { node = col(topbar(["Fehler"]), emptyState("list", e.message)); }
     }
     mainEl.replaceChildren(node);
-    const l2 = mainEl.querySelector(".list");
-    if (l2 && listTop) l2.scrollTop = listTop;
-    if (scroller() && threadTop) scroller().scrollTop = threadTop;
+    Object.entries(vorher).forEach(([sel, top]) => { const el = mainEl.querySelector(sel); if (el) el.scrollTop = top; });
     lastKey = key;
     await refreshStatus();
     lastStand = S && S.stand_nr;
