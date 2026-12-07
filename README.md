@@ -39,7 +39,8 @@ Repository holen lassen und dann eine Sitzung im Ordner `tag1` öffnen.
 
 1. In der Claude-App eine **neue Code-Sitzung im Ordner `pfefferminzia`** öffnen (er liegt seit Montag im
    Benutzerordner). Vor der ersten Nachricht unter dem Eingabefeld das Häkchen bei „Worktree“ entfernen.
-2. Schreiben: **„Starte die Kommandozentrale. Ich bin in Drill 6.“**
+2. Schreiben: **„Hol den neuesten Stand und starte die Kommandozentrale. Ich bin in Drill 6.“** Fragt Claude,
+   ob es den neuesten Stand holen darf: erlauben.
 3. Claude richtet alles ein und öffnet die Kommandozentrale im Browser. Beim ersten Mal bittet Claude einmal um eine
    neue Sitzung, damit seine Werkzeuge verbunden sind; dort genügt „weiter mit Drill 6“.
 

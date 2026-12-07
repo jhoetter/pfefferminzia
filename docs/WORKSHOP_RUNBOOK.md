@@ -43,7 +43,8 @@ spielt am Montag keine Rolle.
 ## Am Dienstag (Tag 2)
 
 - **Einstieg:** neue Code-Sitzung im Ordner `pfefferminzia` (nicht `tag1`), Häkchen „Worktree“ entfernen,
-  dann: „Starte die Kommandozentrale. Ich bin in Drill 6.“ Beim allerersten Start richtet Claude die Verbindung zu
+  dann: „Hol den neuesten Stand und starte die Kommandozentrale. Ich bin in Drill 6.“ (Ohne „neuesten
+  Stand“ arbeitet Claude mit dem Stand vom Montagmorgen; für das Holen fragt Claude einmal um Erlaubnis.) Beim allerersten Start richtet Claude die Verbindung zu
   seinen Werkzeugen ein und bittet einmal um eine neue Sitzung („weiter mit Drill 6“). Das ist erwartet.
 - **Neue Mails:** Die Teilnehmenden klicken oben rechts auf „Postfach abrufen“ und dann auf „Mails für Drill N
   abrufen“. Runde 2 gehört zu Drill 7, Runde 3 zu Drill 8, Runde 4 zu Drill 9; Drill 10 braucht keine neuen Mails.

@@ -89,7 +89,8 @@ Häkchen landet sie wieder in einer Nebenkopie.
 Führe still aus:
 
 1. **Ordner.** Läuft die Sitzung schon im Ordner `pfefferminzia` (dort liegt `pfefferminzia.py`; wer am Montag
-   dabei war, hat ihn schon), überspringe das Klonen. Sonst klone flach nach `<Benutzerordner>/pfefferminzia`
+   dabei war, hat ihn schon), überspringe das Klonen, hol aber **immer** zuerst den neuesten Stand: `git pull` als
+   einzelner Befehl, mit den Auswegen unten (der Stand vom Montagmorgen ist älter als der Kurs). Sonst klone flach nach `<Benutzerordner>/pfefferminzia`
    (Windows: `%USERPROFILE%`, nicht ein Netzlaufwerk), **nicht** auf den Desktop und nicht in OneDrive:
    `git clone --depth 1 https://github.com/jhoetter/pfefferminzia`. Existiert der Ordner schon als
    funktionierende Kopie: **nicht neu klonen**, sondern dort `git pull` (`git -C <Ordner> pull`). Meldet Git, dass dem

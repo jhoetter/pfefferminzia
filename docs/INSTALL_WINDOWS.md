@@ -256,7 +256,9 @@ noch nicht.
    Nachricht das Häkchen „Worktree“** unter dem Eingabefeld.
 3. Schreibe in das Eingabefeld:
 
-> Starte die Kommandozentrale. Ich bin in Drill 6.
+> Hol den neuesten Stand und starte die Kommandozentrale. Ich bin in Drill 6.
+
+Fragt Claude, ob es den neuesten Stand holen darf: **Erlauben**.
 
 Claude richtet alles ein und öffnet die Kommandozentrale im Browser
 (`http://127.0.0.1:3006`). Fragt die App, ob du dem **Ordner** vertraust:

@@ -186,7 +186,9 @@ noch nicht.
    Nachricht das Häkchen „Worktree“** unter dem Eingabefeld.
 3. Schreibe:
 
-> Starte die Kommandozentrale. Ich bin in Drill 6.
+> Hol den neuesten Stand und starte die Kommandozentrale. Ich bin in Drill 6.
+
+Fragt Claude, ob es den neuesten Stand holen darf: **Erlauben**.
 
 Fragt die App, ob du dem **Ordner** vertraust: **Ja**. Fragt sie, ob die
 Werkzeuge von **„pfefferminzia“** verwendet werden dürfen: **Ja**.
