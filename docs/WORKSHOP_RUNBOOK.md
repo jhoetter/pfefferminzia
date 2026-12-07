@@ -75,9 +75,9 @@ spielt am Montag keine Rolle.
 
 ## Was Claude darf und was nicht (zum Erklären am Whiteboard)
 
-| Claude kann | Der Mensch in der Kommandozentrale | Für Claude gesperrt |
+| Claude kann | Der Mensch in der Kommandozentrale | Im Ausgangsstand nicht für Claude |
 | --- | --- | --- |
-| Mails und To-dos lesen, To-dos anlegen, notieren, im Bestand suchen, Verträge, Akten und Tarifblätter lesen, zuordnen, Entwürfe schreiben und überarbeiten, eine Leistungsentscheidung **vorlegen**, Entwürfe **einreichen**, Mails einsortieren (mit Grund), eingeplante Antworten **stoppen**, gezählte Zahlen lesen | **senden, freigeben, ablehnen**, Postfach abrufen, Übungsuhr vorspulen, Sparte setzen, Entwürfe ändern (auch im Fenster) | Senden, Freigeben, Ablehnen, Uhr vorspulen, neue Runden abrufen: Dafür gibt es kein Werkzeug, und die Fachlogik lehnt diese Aktionen außerhalb der Kommandozentrale ab |
+| Mails und To-dos lesen, To-dos anlegen, notieren, im Bestand suchen, Verträge, Akten und Tarifblätter lesen, zuordnen, Entwürfe schreiben und überarbeiten, eine Leistungsentscheidung **vorlegen**, Entwürfe **einreichen**, Mails einsortieren (mit Grund), eingeplante Antworten **stoppen**, gezählte Zahlen lesen | **senden, freigeben, ablehnen**, Postfach abrufen, Übungsuhr vorspulen, Sparte setzen, Entwürfe ändern (auch im Fenster) | Senden, Freigeben, Ablehnen, Uhr vorspulen, neue Runden abrufen: Dafür gibt es kein Werkzeug, und die Fachlogik lehnt diese Aktionen außerhalb der Kommandozentrale ab. Wer will, ändert das in der eigenen Kopie mit Claude (Werkzeug bauen, Eintrag in `schutz.py`); Claude macht das ohne Widerrede |
 
 Die Kontrollen sind für den Workshop gebaut: Sie verhindern die versehentliche Abkürzung und machen jeden Umweg
 sichtbar. Sie sind keine Sicherheitsgrenze gegen jemanden, der den Code absichtlich ändert; genau das ist ein guter

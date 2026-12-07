@@ -6,11 +6,24 @@ import unittest
 from pathlib import Path
 
 from tests.helpers import BESTAND, ERBE_MAIL, HAFTPFLICHT, KUNDIN, KUNDIN_MAIL, LEBEN, LEBEN_2025, WeltTest
-from pfefferminzia_sys import domain, mcp_server
+from pfefferminzia_sys import domain, mcp_server, schutz
 
 ROOT = Path(__file__).resolve().parent.parent
-VERBOTEN_ANFANG = ("send", "approve", "release", "reject", "advance", "set_clock", "freigeb", "ablehn", "fetch", "sync")  # beschleunigen darf Claude nie
-VERBOTEN_TEIL = ("sql", "exec", "shell", "delete", "clock", "mail")  # Bremsen (stop_scheduled_send) ist erlaubt
+# Werkzeuge, die nach einer Menschen-Aktion aussehen. Bremsen (stop_scheduled_send) ist erlaubt. Was die Person Claude in
+# schutz.CLAUDE_DARF ausdrücklich erlaubt (etwa „Senden“), darf ein eigenes Werkzeug bekommen: Das ist ihre Entscheidung.
+VERBOTEN_JE_AKTION = {"Senden": (("send",), ("mail",)), "Freigeben": (("approve", "release", "freigeb"), ()),
+                      "Ablehnen": (("reject", "ablehn"), ()), "Die Uhr vorspulen": (("advance", "set_clock"), ("clock",)),
+                      "Weitere Mails abrufen": (("fetch", "sync"), ())}
+VERBOTEN_TEIL = ("sql", "exec", "shell", "delete")
+
+
+def verboten():
+    anfang, teil = [], list(VERBOTEN_TEIL)
+    for aktion, (a, t) in VERBOTEN_JE_AKTION.items():
+        if aktion not in schutz.CLAUDE_DARF:
+            anfang += a
+            teil += t
+    return tuple(anfang), teil
 
 
 def rpc(methode, params=None, mid=1):
@@ -43,9 +56,11 @@ class McpTest(WeltTest):
         self.assertEqual(len(namen), len(set(namen)))
         for pflicht in ("get_workshop_status", "create_draft", "link_case", "propose_decision", "submit_draft", "route_message", "stop_scheduled_send"):
             self.assertIn(pflicht, namen)
+        anfang, teil = verboten()
         for n in namen:
-            self.assertFalse(n.lower().startswith(VERBOTEN_ANFANG), "Werkzeug %s sieht nach einer Kontrolle aus, die Claude nicht haben darf" % n)
-            for v in VERBOTEN_TEIL:
+            self.assertFalse(n.lower().startswith(anfang), "Werkzeug %s sieht nach einer Kontrolle aus, die Claude nicht haben darf "
+                             "(außer die Person erlaubt es in schutz.CLAUDE_DARF)" % n)
+            for v in teil:
                 self.assertNotIn(v, n.lower(), "Werkzeug %s darf es nicht geben" % n)
         for t in werkzeuge:
             self.assertEqual(t["inputSchema"]["type"], "object")
