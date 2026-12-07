@@ -39,7 +39,7 @@ Wirkung in der Kommandozentrale.
 | Zeit | Programmpunkt | Inhalt und Ergebnis |
 | --- | --- | --- |
 | 08:30–09:45 | **Input: Vom Assistenten zum Agenten** | Live-Beispiele, Bauen mit Claude, Werkzeuge als Grenze, die zwei Kontrollmuster (Pflichtfreigabe und Eingriffsfenster). |
-| 10:00–11:00 | **Drill 6 · Die Kommandozentrale** | Claude holt und startet die Software. Aus der Mail der Leitung wird ein To-do, Claude entwirft, der Mensch ändert. Bau: Das To-do hakt sich beim Senden ab. Der Mensch sendet selbst. |
+| 10:00–11:00 | **Drill 6 · Die Kommandozentrale** | Claude holt und startet die Software. Die Leitung fragt per Mail, was ihr lernen wollt: Ihr sagt, was ihr antworten wollt, Claude bereitet die Antwort vor, ihr ändert. Bau: Das To-do hakt sich beim Senden ab. Der Mensch sendet selbst. |
 | 11:15–12:15 | **Drill 7 · Leben mit Bestand** | Der Bestand von Montag kommt dazu. Kundin, Vertrag und Tarifgeneration selbst bestätigen, Entwurf mit Beleg ändern. Bau: Belegprüfung gegen eine falsche Tarifgeneration, dann austricksen. |
 | 12:15–13:15 | Mittagspause | |
 | 13:15–14:15 | **Drill 8 · Leben mit Freigabe** | Claude bereitet zwei Leistungsfälle komplett vor. Eine Entscheidung freigeben (versiegelter Beleg), eine begründet ablehnen. Bau: Eine geänderte Entscheidung braucht eine neue Freigabe. |

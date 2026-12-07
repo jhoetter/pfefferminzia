@@ -54,7 +54,7 @@ Claude bereitet vor, der Mensch entscheidet. In jedem Drill baut die Person mit 
 
 | Drill | Was passiert | Was die Person baut |
 | --- | --- | --- |
-| 6 Die Kommandozentrale | Aus einer Mail wird ein To-do, Claude entwirft, der Mensch sendet | Das To-do hakt sich beim Senden ab |
+| 6 Die Kommandozentrale | Die Person sagt, was sie antworten will, Claude bereitet vor, der Mensch sendet | Das To-do hakt sich beim Senden ab |
 | 7 Leben mit Bestand | Kundin, Vertrag und Tarifgeneration im Bestand von Montag prüfen | Eine Belegprüfung gegen falsche Tarifangaben |
 | 8 Leben mit Freigabe | Claude legt Leistungsentscheidungen vor, der Mensch gibt frei oder lehnt ab | Eine geänderte Entscheidung braucht eine neue Freigabe |
 | 9 Haftpflicht mit Eingriffsfenster | Antworten gehen nach 24 Stunden von selbst raus, wenn niemand eingreift | Die Vorsortierung neuer Mails nach Sparte |

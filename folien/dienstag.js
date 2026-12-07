@@ -172,7 +172,7 @@
     {
       id: 'Drill6Start', type: 'Kapitel', eyebrow: '10:00–11:00 · Meilenstein 1', title: 'Die Kommandozentrale', study: true,
       body: stage('6', 'Ein Satz an Claude – und die erste Antwort.', ['Fokus: Eingänge · Werkzeuge · Oberfläche']),
-      notes: 'ZEIT: 1 Minute. SAGEN: Claude startet die Kommandozentrale. Im Eingang liegt eine Mail der Workshop-Leitung, und daraus wird euer erstes To-do: Aus einer Mail, auf die jemand reagieren muss, wird ein To-do; es ist erledigt, wenn die Antwort raus ist. Den Text bereitet Claude vor, senden tut der Mensch. Noch kein Bestand, keine Freigabe, keine Uhr.'
+      notes: 'ZEIT: 1 Minute. SAGEN: Claude startet die Kommandozentrale. Im Eingang liegt eine Mail der Workshop-Leitung, die euch etwas fragt. Ihr sagt Claude, was ihr antworten wollt; Claude bereitet die Antwort vor, ihr ändert sie, senden tut der Mensch. Warum es dabei ein To-do gibt, merkt ihr im Drill selbst. Noch kein Bestand, keine Freigabe, keine Uhr.'
     },
     zeitplan('drill-06'),
     {
@@ -186,8 +186,8 @@
     },
     {
       id: 'Drill6Cockpit', type: 'Screenshot', eyebrow: 'Drill 6 · Die Kommandozentrale', title: 'Die erste Mail ist schon da.', study: true, visual: true,
-      body: shot(['kommandozentrale-drill6-todo.png', 'To-do Nummer 1 in der Kommandozentrale: die Mail der Workshop-Leitung und darunter die offene Aufgabe „Antworten“'], ['kommandozentrale-drill6-entwurf.png', 'Entwurf von Claude im To-do mit den Knöpfen „Speichern“ und „Senden“ und dem Hinweis, dass Claude nicht senden kann']),
-      notes: 'ZEIT: 2 Minuten. SAGEN: Das ist eure eigene Kommandozentrale. Links die Bereiche: Eingang, To-dos, Postausgang, Protokoll. Aus der Mail der Workshop-Leitung ist ein To-do geworden, mit der Aufgabe „Antworten“. Darunter der Entwurf: Claude schreibt ihn, ihr ändert, speichert und sendet. Senden kann nur der Mensch – Claude hat dafür kein Werkzeug. Und „gesendet“ heißt hier: Die Antwort liegt im Postausgang, es geht nichts ins Netz.'
+      body: shot(['kommandozentrale-drill6-mail.png', 'Die Mail der Workshop-Leitung im Eingang der Kommandozentrale, oben der Knopf „Antworten“'], ['kommandozentrale-drill6-entwurf.png', 'Entwurf von Claude im To-do mit den Knöpfen „Speichern“ und „Senden“ und dem Hinweis, dass Claude nicht senden kann']),
+      notes: 'ZEIT: 2 Minuten. SAGEN: Das ist eure eigene Kommandozentrale. Links die Bereiche: Eingang, To-dos, Postausgang, Protokoll. Links im Bild die Mail der Workshop-Leitung: Sie will wissen, was ihr heute lernen wollt. Rechts die Antwort, wie Claude sie vorbereitet: Claude schreibt den Entwurf, ihr ändert, speichert und sendet. Senden kann nur der Mensch – Claude hat dafür kein Werkzeug. Und „gesendet“ heißt hier: Die Antwort liegt im Postausgang, es geht nichts ins Netz.'
     },
     {
       id: 'Drill6Auftrag', type: 'Drill', eyebrow: 'Drill 6 · Eure Aufgaben · 60 Minuten', title: 'Entscheiden. Bauen. Selbst senden.',

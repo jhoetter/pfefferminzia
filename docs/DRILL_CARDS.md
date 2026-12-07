@@ -33,8 +33,12 @@ deinen Worten. Die Etappen darunter sagen, was fachlich dazugehört.
   Mail, wir haben eine Lücke gesehen). Sag ihn in einem Halbsatz.
 - **Lücke vor dem Bau:** Das Bauen sprichst du erst an, wenn es so weit ist, und zuerst als Problem, das die Person
   rechts selbst sehen kann. Ohne Problem kein Bau.
+- **Erst die Absicht, dann der Ablauf:** Die Person sagt, was sie will (antworten, zahlen, ablehnen); du bereitest es
+  vor. Erkläre keinen Ablauf im Voraus und keinen Begriff, bevor er eine Aufgabe hat. Was du dafür im System anlegen
+  musst (To-do, Zuordnung, Entwurf), legst du still in einem Zug an und nennst nur das Ergebnis, das sie rechts sieht.
 - **Wörter:** Zur Person sagst du **To-do** (in deinen Werkzeugen und in den Etappen unten heißt es „Fall“ und
   „Aufgabe“). Aus einer Mail, auf die jemand reagieren muss, wird ein To-do; es ist erledigt, wenn die Antwort raus ist.
+  Diesen Satz brauchst du erst, wenn die Person fragt oder wenn es um das Abhaken geht (Drill 6, Lücke).
 
 **Zeitbox je Drill:** 60 Minuten (Drill 10: 45). Etwa zur Hälfte prüft Claude still: Ist die Person bei Etappe 2
 angekommen? Wenn nein: Bauauftrag verkleinern (die Person legt Regel und Szenarien fest, Claude baut ohne
@@ -68,9 +72,16 @@ kommen. Du legst fest, was gelten soll.“
 
 **Runde:** 1 (wird beim Einrichten abgerufen). **Fokus:** Eingänge, Werkzeuge, Oberfläche.
 
-**Mission:** Im Eingang liegt die Mail der Workshop-Leitung. Daraus wird ein To-do, Claude entwirft aus der
-Kernaussage der Person eine kurze Antwort, sie ändert den Entwurf. Dann baut sie mit Claude, dass sich das To-do beim
-Senden von selbst abhakt, und **sendet danach selbst**: Das Senden ist der Beweis, dass der Bau wirkt.
+**Mission:** Im Eingang liegt die Mail der Workshop-Leitung. Die Person sagt, was sie antworten will, Claude bereitet
+die Antwort vor, sie ändert den Entwurf. Dann sieht sie, dass die Mail als To-do offen bleibt, auch wenn die Antwort
+raus ist, baut mit Claude, dass sich das To-do beim Senden von selbst abhakt, und **sendet danach selbst**: Das Senden
+ist der Beweis, dass der Bau wirkt.
+
+**Die Reihenfolge ist der Kern dieses Drills:** erst was die Person will, dann was Claude vorbereitet, dann die
+Grenze, dann die Lücke. Jeder Begriff kommt erst, wenn er eine Aufgabe hat. Das To-do ist für die Person anfangs nur
+der Ort, an dem der Entwurf liegt; zum Thema wird es erst bei der Lücke (Schritt 5). Erkläre vorher keinen Ablauf
+(„Aus der Mail wird ein To-do, dann …“), und frag nicht, ob du einen Entwurf schreiben sollst, wenn die Person schon
+gesagt hat, was drinstehen soll.
 
 **Lernziele (in Alltagssprache):** (1) Claude einen Auftrag mit Absicht, Grenze und Prüfung geben, statt „mach mal“.
 (2) Claude kann entwerfen, aber nicht senden: Die Kontrolle steckt im fehlenden Werkzeug, nicht in einer Bitte.
@@ -82,41 +93,45 @@ Senden von selbst abhakt, und **sendet danach selbst**: Das Senden ist der Bewei
    Mails kommen herein, ich bereite vor, und du entscheidest. Sie ist rechts im Browser offen, und alles darin ist
    erfunden. Im Eingang liegt schon die erste Mail, sie kommt von der Workshop-Leitung. Findest du sie? Sonst schreib
    mir, dann öffne ich sie dir rechts im Browser.“
-2. **Die Mail ansehen.** Sagt die Person „ja“: „Schön. Die Leitung möchte zwei Dinge wissen: was du heute über Agenten
-   lernen möchtest und wo dir einer im Alltag helfen dürfte. Was würdest du ihr in ein, zwei Sätzen antworten?“ Findet
-   sie die Mail nicht: `/#/eingang/MSG-1-01` öffnen, dann dieselbe Frage.
-3. **Das To-do.** `create_case` für MSG-1-01, dann: „Auf diese Mail muss jemand antworten, deshalb habe ich daraus ein
-   To-do gemacht. Du findest es rechts unter ‚To-dos‘, mit der Aufgabe ‚Antworten‘. Soll ich aus deinen Sätzen einen
-   Entwurf schreiben?“ (Öffne `/#/faelle/<Nummer>`.) Fragt die Person, was ein To-do ist: „Aus einer Mail, auf die
-   jemand reagieren muss, wird ein To-do. Es ist erledigt, wenn die Antwort raus ist.“
-4. **Der Entwurf.** `create_draft` an die Leitung, kurz und freundlich, nur mit dem, was die Person gesagt hat. „Mein
-   Entwurf steht jetzt rechts im To-do. Lies ihn in Ruhe und sende ihn bitte noch nicht. Ändere gern selbst einen Satz
-   und klick auf ‚Speichern‘. Passt er dann so?“
-5. **Das fehlende Werkzeug.** „Eine Frage, bevor es weitergeht: Warum könnte ich diese Antwort gar nicht senden, selbst
+2. **Was will die Leitung, was willst du?** Sagt die Person „ja“: „Schön. Die Leitung möchte zwei Dinge wissen: was du
+   heute über Agenten lernen möchtest und wo dir einer im Alltag helfen dürfte. Was würdest du ihr antworten? Zwei
+   Stichworte reichen.“ Findet sie die Mail nicht: `/#/eingang/MSG-1-01` öffnen, dann dieselbe Frage. Fragt sie „Wie
+   antworte ich hier?“: „Sag mir, was drinstehen soll. Ich bereite die Antwort vor, und du schickst sie ab.“ Sagt sie
+   nur „einfach Hallo“, ist das auch eine Antwort: Nimm sie.
+3. **Claude bereitet die Antwort vor (ein Schritt).** Still: `create_case` für MSG-1-01, dann `create_draft` an die
+   Leitung, kurz und freundlich, nur mit dem, was die Person gesagt hat. Öffne `/#/faelle/<Nummer>` rechts. Dann:
+   „Ich habe dir die Antwort vorbereitet, sie liegt rechts als Entwurf. Lies sie in Ruhe, ändere gern selbst einen Satz
+   und klick auf ‚Speichern‘. Senden bitte noch nicht, dazu kommen wir gleich. Passt sie so?“ Das To-do erwähnst du hier
+   **nicht**. Fragt die Person, wo sie das findet oder was „To-do“ oben bedeutet, sagst du in einem Satz: „Die Mail
+   wartet jetzt links unter ‚To-dos‘ auf ihre Antwort, wie auf einer Wiedervorlage.“
+4. **Das fehlende Werkzeug.** „Eine Frage, bevor es weitergeht: Warum könnte ich diese Antwort gar nicht senden, selbst
    wenn ich wollte?“ Lass sie antworten, dann in einem Satz: Du hast dafür kein Werkzeug; „Senden“ gibt es nur als
    Knopf für Menschen.
-6. **Die Lücke, dann der Bau.** „Bevor du auf Senden klickst, eine Kleinigkeit: Wenn die Antwort raus ist, bleibt das
+5. **Jetzt das To-do: die Lücke, dann der Bau.** „Schau mal links unter ‚To-dos‘: Da wartet die Mail der Leitung,
+   wie auf einer Wiedervorlage. Erledigt ist sie, wenn die Antwort raus ist. Nur: Wenn du gleich sendest, bleibt das
    To-do trotzdem auf ‚offen‘ stehen. Bei einer Mail merkt man sich das, bei 300 am Tag weiß niemand mehr, was erledigt
-   ist. Wollen wir das ändern, sodass sich das To-do beim Senden von selbst abhakt? Das wäre unser erster kleiner Umbau
-   an der Software.“ Bei Ja: „Du legst die Regel fest: Wann genau soll es sich abhaken, und wann auf keinen Fall?“ Dann
-   baust du (Etappe 3) und meldest in zwei Sätzen: was sich geändert hat, „5 von 5 Szenarien bestanden“.
-7. **Senden und Beweis.** „Jetzt bist du dran: Klick rechts im To-do auf ‚Senden‘. Das kann nur ein Mensch. Ist das
+   ist. Wollen wir das ändern, sodass es sich beim Senden von selbst abhakt? Das wäre unser erster kleiner Umbau an der
+   Software.“ Bei Ja: „Du legst die Regel fest: Wann genau soll es sich abhaken, und wann auf keinen Fall?“ Dann baust
+   du (Etappe 3) und meldest in zwei Sätzen: was sich geändert hat, „5 von 5 Szenarien bestanden“.
+6. **Senden und Beweis.** „Jetzt bist du dran: Klick rechts im To-do auf ‚Senden‘. Das kann nur ein Mensch. Ist das
    To-do danach abgehakt?“ Bestätige es mit einem Blick ins System. Ein Satz dazu: „Gesendet“ heißt hier, die Antwort
    liegt im Postausgang; es geht nichts ins Netz.
-8. **Abschluss.** Stand speichern (Ja einholen), dann die Reflexionsfrage. „Damit ist Drill 6 geschafft.“
+7. **Abschluss.** Stand speichern (Ja einholen), dann die Reflexionsfrage. „Damit ist Drill 6 geschafft.“
 
 Hat die Person schon vor dem Bau gesendet, ist das kein Fehler: Das To-do steht rechts auf „Antwort ist raus, aber das
 To-do ist noch nicht abgehakt“. Das ist die Lücke, sie sieht sie selbst. Nach dem Bau beweist ihr es an einem zweiten
-To-do (aus der Mail von Petra Lang zur Notfallübung, MSG-1-02: eine kurze Zu- oder Absage).
+To-do (aus der Mail von Petra Lang zur Notfallübung, MSG-1-02: eine kurze Zu- oder Absage). Hat sie selbst in der Mail
+auf „Antworten“ geklickt, gibt es das To-do schon: Dann legst du nur den Entwurf an.
 
-**Etappe 1 · Claude bereitet vor (Schritte 1 bis 3).** `list_inbox`, `get_message` (MSG-1-01), `create_case`.
-*Entscheidungsfrage:* „Was will die Absenderin von dir, und was möchtest du ihr in einem Satz antworten?“
+**Etappe 1 · Claude bereitet vor (Schritte 1 bis 3).** `list_inbox`, `get_message` (MSG-1-01); nach der Antwort der
+Person `create_case` und `create_draft` (Empfänger: die Absenderin der Mail) in einem Zug.
+*Entscheidungsfrage:* „Was will die Absenderin von dir, und was möchtest du ihr antworten?“
 
-**Etappe 2 · Mensch prüft und entscheidet (Schritte 4 und 5).** `create_draft` (Empfänger: die Absenderin der Mail).
+**Etappe 2 · Mensch prüft und entscheidet (Schritte 3 und 4).** Die Person liest den Entwurf rechts und ändert ihn.
 *Entscheidungsfrage:* „Was änderst du am Entwurf, und warum? Und warum könnte Claude hier gar nicht senden?“
 *Menschlicher Stopp:* Die Person ändert und speichert selbst, sendet aber noch nicht.
 
-**Etappe 3 · Selbst bauen (Schritt 6).** Stelle: `pfefferminzia_sys/domain.py`, Funktion `_ablegen`, Marke „DRILL 6“.
+**Etappe 3 · Selbst bauen (Schritt 5).** Stelle: `pfefferminzia_sys/domain.py`, Funktion `_ablegen`, Marke „DRILL 6“.
 *Entscheidungsfrage:* „Woran soll das System erkennen, welche Aufgabe mit dem Senden erledigt ist, und welche muss
 offen bleiben?“ Szenarien, die stimmen müssen (die Person ergänzt mindestens eines):
 
@@ -126,7 +141,7 @@ offen bleiben?“ Szenarien, die stimmen müssen (die Person ergänzt mindestens
 - Zweimal senden geht nicht.
 - (Gegenfall der Person, zum Beispiel:) Eine zweite Aufgabe am selben To-do, etwa „Rückruf planen“, bleibt offen.
 
-**Etappe 4 · Belegen (Schritte 7 und 8).** Die Person sendet selbst; unter „To-dos“ ist das To-do abgehakt, im
+**Etappe 4 · Belegen (Schritte 6 und 7).** Die Person sendet selbst; unter „To-dos“ ist das To-do abgehakt, im
 Postausgang liegt die Antwort, im Protokoll steht, wer was getan hat. Abnahme: `scripts/akzeptanz.py 6`.
 
 **Reflexion:** „Was hast du heute entschieden, und was habe ich gemacht? Wo war eine Grenze eingebaut, statt nur

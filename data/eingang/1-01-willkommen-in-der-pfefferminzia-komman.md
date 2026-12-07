@@ -9,7 +9,7 @@ sparte:
 ---
 Guten Morgen,
 
-willkommen in Ihrer eigenen Kommandozentrale! Diese Mail ist Ihr erstes To-do.
+willkommen in Ihrer eigenen Kommandozentrale!
 
 Bitte antworten Sie mir kurz, zusammen mit Claude: Was möchten Sie heute über Agenten lernen, und bei welcher Aufgabe in Ihrem Alltag würden Sie sich von einem helfen lassen?
 

@@ -420,12 +420,13 @@ async function viewEingang(r) {
   let detail = null;
   let action = null;
   if (m) {
+    // Wer antworten will, sucht „Antworten“, nicht „To-do anlegen“. Der Knopf legt das To-do an, in dem die Antwort entsteht.
     action = m.fall_id
-      ? h("a", { class: "btn", href: href("faelle", m.fall_id) }, icon("cases"), "To-do öffnen")
-      : h("button", { class: "btn primary", onclick: async () => {
-        try { const res = await api("fall", { nachricht_id: m.id }); toast("To-do " + fallNr(res.fall_id) + " angelegt."); go("faelle", res.fall_id); }
+      ? h("a", { class: "btn", href: href("faelle", m.fall_id), title: "Öffnet das To-do zu dieser Mail mit dem Entwurf" }, icon("cases"), "Zur Antwort")
+      : h("button", { class: "btn primary", title: "Legt ein To-do an: Dort entsteht die Antwort, und es bleibt offen, bis sie raus ist", onclick: async () => {
+        try { const res = await api("fall", { nachricht_id: m.id }); toast("To-do " + fallNr(res.fall_id) + " angelegt: Hier entsteht die Antwort."); go("faelle", res.fall_id); }
         catch (e) { toast(e.message, true); }
-      } }, icon("cases"), "To-do anlegen");
+      } }, icon("send"), "Antworten");
     detail = h("div", { class: "detail" }, h("div", { class: "detail-grid" },
       h("div", { class: "thread" },
         h("h1", {}, m.betreff),
@@ -467,7 +468,7 @@ async function viewFaelle(r) {
     const f = await api("fall/" + r.id).catch(() => null);
     if (f) detail = fallDetail(f);
   }
-  const list = fs.length ? rows : [emptyState("cases", "Noch kein To-do. Ein To-do entsteht aus einer Mail im Eingang, auf die jemand reagieren muss: Claude legt es an, oder du mit dem Knopf „To-do anlegen“ in der Mail.", h("a", { class: "btn primary", href: "#/eingang" }, icon("inbox"), "Zum Eingang"))];
+  const list = fs.length ? rows : [emptyState("cases", "Noch kein To-do. Ein To-do entsteht aus einer Mail im Eingang, auf die jemand reagieren muss: Claude legt es an, wenn es dir eine Antwort vorbereitet, oder du mit dem Knopf „Antworten“ in der Mail.", h("a", { class: "btn primary", href: "#/eingang" }, icon("inbox"), "Zum Eingang"))];
   return col(topbar(detail ? ["Arbeitskorb", "To-dos", fallNr(r.id)] : ["Arbeitskorb", "To-dos"]), splitView(list, detail, "cases", "Wähle links ein To-do."));
 }
 
