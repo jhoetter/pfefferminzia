@@ -183,12 +183,14 @@ noch nicht.
 1. Öffne die **Claude-App** und wähle den Reiter **„Code“**.
 2. Starte eine **neue Sitzung** mit dem Ordner **`pfefferminzia`** in
    deinem Benutzerordner (diesmal nicht `tag1`). **Entferne vor der ersten
-   Nachricht das Häkchen „Worktree“** unter dem Eingabefeld.
+   Nachricht das Häkchen „Worktree“** unter dem Eingabefeld und stelle den
+   Modus neben dem Senden-Knopf auf **„Auto“**.
 3. Schreibe:
 
 > Hol den neuesten Stand und starte die Kommandozentrale. Ich bin in Drill 6.
 
-Fragt Claude, ob es den neuesten Stand holen darf: **Erlauben**.
+Im Modus „Auto“ fragt Claude nicht um Erlaubnis. Fragt Claude doch einmal, ob es
+den neuesten Stand holen darf: **Erlauben**.
 
 Fragt die App, ob du dem **Ordner** vertraust: **Ja**. Fragt sie, ob die
 Werkzeuge von **„pfefferminzia“** verwendet werden dürfen: **Ja**.

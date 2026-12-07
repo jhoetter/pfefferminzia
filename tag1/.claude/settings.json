@@ -13,36 +13,17 @@
   },
   "permissions": {
     "allow": [
-      "Edit(./meine-ergebnisse/**)",
-      "Write(./meine-ergebnisse/**)",
-      "Edit(./notizbuch/Vorbereitung/**)",
-      "Write(./notizbuch/Vorbereitung/**)",
-      "Edit(./.claude/skills/**)",
-      "Write(./.claude/skills/**)",
-      "Bash(python --version)",
-      "Bash(python3 --version)",
-      "Bash(py -3 --version)",
-      "Bash(py --version)",
-      "Bash(python meine-ergebnisse/skripte/*)",
-      "Bash(python3 meine-ergebnisse/skripte/*)",
-      "Bash(py -3 meine-ergebnisse/skripte/*)",
-      "Bash(python werkzeuge/notizbuch_ansicht.py*)",
-      "Bash(python3 werkzeuge/notizbuch_ansicht.py*)",
-      "Bash(py -3 werkzeuge/notizbuch_ansicht.py*)",
-      "Bash(python -m http.server 8137*)",
-      "Bash(python3 -m http.server 8137*)",
-      "Bash(py -3 -m http.server 8137*)",
-      "Bash(ls:*)",
-      "Bash(mkdir -p meine-ergebnisse*)",
-      "Bash(mkdir -p notizbuch/Vorbereitung)",
-      "Bash(cp praesentation/vorlage.html meine-ergebnisse/praesentation.html)",
-      "Bash(cp -r checkpoints/*)",
-      "Bash(start meine-ergebnisse/*)",
-      "Bash(open meine-ergebnisse/*)",
-      "Bash(xdg-open meine-ergebnisse/*)",
-      "Bash(*msedge* --headless*)",
-      "Bash(*chrome* --headless*)",
-      "Bash(*Chrome* --headless*)"
-    ]
+      "Bash",
+      "PowerShell",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "NotebookEdit",
+      "WebFetch",
+      "WebSearch"
+    ],
+    "deny": []
   }
 }

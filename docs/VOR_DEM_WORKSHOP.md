@@ -99,8 +99,9 @@ ausführt. Lies die Frage und erlaube sie.
 **Am Dienstag** öffnest du eine neue Sitzung im Ordner `pfefferminzia`
 (nicht `tag1`). Entferne vor der ersten Nachricht das Häkchen **„Worktree“**
 unter dem Eingabefeld und schreibe: „Hol den neuesten Stand und starte die
-Kommandozentrale. Ich bin in Drill 6.“ Claude fragt einmal, ob es den neuesten
-Stand holen darf: erlauben. Die App stellt zwei Rückfragen: **„Vertraust du diesem Ordner?“** und
+Kommandozentrale. Ich bin in Drill 6.“ Stell vorher den Modus neben dem
+Senden-Knopf auf **„Auto“**; dann fragt Claude nicht um Erlaubnis (im Modus
+„Manuell“ einmal beim Holen: erlauben). Die App stellt zwei Rückfragen: **„Vertraust du diesem Ordner?“** und
 ob die **Werkzeuge von „pfefferminzia“** verwendet werden dürfen. Beide Male
 **Ja**. Ohne diese Zustimmung kann Claude die Werkzeuge nicht benutzen. Beim
 allerersten Start fehlen sie ohnehin noch: Claude bittet dich dann, eine **neue

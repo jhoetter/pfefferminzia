@@ -44,7 +44,8 @@ spielt am Montag keine Rolle.
 
 - **Einstieg:** neue Code-Sitzung im Ordner `pfefferminzia` (nicht `tag1`), Häkchen „Worktree“ entfernen,
   dann: „Hol den neuesten Stand und starte die Kommandozentrale. Ich bin in Drill 6.“ (Ohne „neuesten
-  Stand“ arbeitet Claude mit dem Stand vom Montagmorgen; für das Holen fragt Claude einmal um Erlaubnis.) Beim allerersten Start richtet Claude die Verbindung zu
+  Stand“ arbeitet Claude mit dem Stand vom Montagmorgen.) Modus neben dem Senden-Knopf: „Auto“. Dann gibt es
+  keine Rückfragen; im Modus „Manuell“ genau eine beim ersten Holen. Beim allerersten Start richtet Claude die Verbindung zu
   seinen Werkzeugen ein und bittet einmal um eine neue Sitzung („weiter mit Drill 6“). Das ist erwartet.
 - **Neue Mails:** Die Teilnehmenden klicken oben rechts auf „Postfach abrufen“ und dann auf „Mails für Drill N
   abrufen“. Runde 2 gehört zu Drill 7, Runde 3 zu Drill 8, Runde 4 zu Drill 9; Drill 10 braucht keine neuen Mails.
@@ -93,6 +94,7 @@ Punkt für das Whiteboard („Wer darf die Regeln ändern?“).
 | „Bestand“ fehlt links | Den gibt es ab Drill 7: „Postfach abrufen“. Fehlt er danach, fehlt der Ordner `tag1/data` (unvollständige Kopie): neu holen |
 | `python3` öffnet den Microsoft Store (Windows) | `python` oder `py -3` nehmen ([INSTALL_WINDOWS.md](INSTALL_WINDOWS.md)) |
 | GitHub nicht erreichbar | ZIP-Weg ([OFFLINE_PAKET.md](OFFLINE_PAKET.md)) |
+| Claude fragt immer wieder um Erlaubnis | Mit den Erlaubnissen des Ordners darf es das nicht: Die Sitzung läuft im falschen Ordner (Benutzerordner, `tag1` statt `pfefferminzia` oder umgekehrt) oder die Frage nach dem Vertrauen wurde verneint. Neue Sitzung im richtigen Ordner, Vertrauen mit Ja, Modus „Auto“. Eine Ausnahme mit Absicht: Im Modus „Manuell“ fragt die App, bevor Claude einen eigenen Skill anlegt (Tag 1, Drill 3) |
 | Am Montag gelten die falschen Regeln | Die Sitzung wurde im Hauptordner statt in `tag1` geöffnet (oder umgekehrt am Dienstag): neue Sitzung im richtigen Ordner |
 
 ## Whiteboard am Ende des Dienstags (ohne Rechner)

@@ -91,9 +91,10 @@ Nimm den nächsten Hinweis erst, wenn du ihn brauchst.
    welche Tabelle, welcher Filter, welcher Stichtag.» Zahlen aus Firmenprofil und Geschichten
    gelten für das ganze Unternehmen; der Übungsdatensatz ist ein Ausschnitt mit 1'000 Personen und
    Firmen (Kunden, Mitversicherte, Begünstigte).
-4. **Claude fragt oft um Erlaubnis?** Das ist Absicht: Lies, was Claude tun will. Auswertungen in
-   deinem Ergebnisordner sind schon freigegeben; bei anderen Befehlen im Ordner `tag1` kannst du
-   «Immer erlauben» wählen. Befehle, die etwas ausserhalb des Ordners tun wollen, lehnst du ab.
+4. **Claude fragt um Erlaubnis?** Im Ordner `tag1` ist nichts gesperrt, und die App fragt nicht nach.
+   Will Claude etwas, das nicht abgesprochen ist (Datensatz ändern, ins Netz, etwas installieren),
+   fragt es dich im Chat; ein «ja, ist ok» genügt. Fragt die App trotzdem immer wieder, läuft die Sitzung im falschen Ordner oder die Frage nach dem
+   Vertrauen wurde verneint: neue Sitzung im Ordner `tag1`, Vertrauen mit Ja, Modus «Auto».
 
 ## Für Schnelle
 
