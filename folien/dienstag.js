@@ -5,21 +5,7 @@
   const sourceSlides = document.querySelector('.slides');
   const logo = sourceSlides.querySelector('img[src^="data:image/png"]')?.getAttribute('src') || '';
   const johannesAvatar = sourceSlides.querySelector('svg[aria-label^="Comicfigur Johannes"]')?.outerHTML || '';
-  const falkAvatar = sourceSlides.querySelector('svg[aria-label^="Comicfigur Falk"]')?.outerHTML || '';
   const deckName = new URLSearchParams(window.location.search).get('deck') || 'gesamt';
-
-  // Bausteine im Stil der Kursvorlage, wie in Falks Folien für Montag (Titel, Programm, Agenda, Lernziele, These).
-  const STAR = '100.0,2.0 112.2,31.1 133.5,7.9 135.0,39.4 163.0,24.9 153.6,55.0 184.9,51.0 165.8,76.1 196.5,83.0 170.0,100.0 196.5,117.0 165.8,123.9 184.9,149.0 153.6,145.0 163.0,175.1 135.0,160.6 133.5,192.1 112.2,168.9 100.0,198.0 87.8,168.9 66.5,192.1 65.0,160.6 37.0,175.1 46.4,145.0 15.1,149.0 34.2,123.9 3.5,117.0 30.0,100.0 3.5,83.0 34.2,76.1 15.1,51.0 46.4,55.0 37.0,24.9 65.0,39.4 66.5,7.9 87.8,31.1';
-  const STAR_WIDE = '100.0,2.0 112.0,16.9 127.6,6.0 134.9,23.6 153.0,17.6 155.0,36.5 174.1,35.8 170.7,54.6 189.1,59.3 180.6,76.3 197.0,86.1 184.0,100.0 197.0,113.9 180.6,123.7 189.1,140.7 170.7,145.4 174.1,164.2 155.0,163.5 153.0,182.4 134.9,176.4 127.6,194.0 112.0,183.1 100.0,198.0 88.0,183.1 72.4,194.0 65.1,176.4 47.0,182.4 45.0,163.5 25.9,164.2 29.3,145.4 10.9,140.7 19.4,123.7 3.0,113.9 16.0,100.0 3.0,86.1 19.4,76.3 10.9,59.3 29.3,54.6 25.9,35.8 45.0,36.5 47.0,17.6 65.1,23.6 72.4,6.0 88.0,16.9';
-  const TAG = { Vortrag: '#7FD1FF', Drill: '#F9D949', Pause: '#FFFBEF', Rückblick: '#FF8A7A' };
-  const tag = text => `<div class="tag" style="background: ${TAG[text] || '#FFFBEF'}; justify-self: end;">${text}</div>`;
-  // Eine Zeile im Tagesplan: Uhrzeit, Programmpunkt, Marke.
-  const agendaRow = ([time, what, kind], last) => `<div class="day-agenda-row ${last ? 'last' : ''}"><div class="display">${time}</div><div>${what}</div>${tag(kind)}</div>`;
-  const agendaColumns = (left, right) => `<div class="day-agenda">${[left, right].map(rows => `<div>${rows.map((row, i) => agendaRow(row, i === rows.length - 1)).join('')}</div>`).join('')}</div>`;
-  // Grünes Band unten auf der Folie: das Ziel oder die Pointe in einem Satz.
-  const banner = (label, text) => `<div class="day-banner"><div class="caption">${label}</div><p>${text}</p></div>`;
-  // Kasten mit Zahl und Erklärung (Fall-Folie).
-  const fact = (number, label) => `<div class="panel day-fact"><div class="display">${number}</div><div>${label}</div></div>`;
   const pill = (text, tone = '') => `<span class="day-pill ${tone}">${text}</span>`;
   const card = (title, content, extra = '') => `<div class="day-card ${extra}"><h3>${title}</h3>${content}</div>`;
   // Die meisten Karten tragen eine kurze Zeile; `short` hält sie kompakt, statt sie bis unten zu strecken.
@@ -79,67 +65,9 @@
 
   const slides = [
     {
-      id: 'Titel', type: 'Titel', eyebrow: 'Universität St.Gallen · Executive School · Tag 2', full: true, noFoot: true,
-      body: `<div class="dots" style="mask-image: radial-gradient(ellipse at 80% 30%, #000 10%, transparent 60%); -webkit-mask-image: radial-gradient(ellipse at 80% 30%, #000 10%, transparent 60%);"></div>
-        <div style="position: absolute; left: 64px; top: 150px; display: flex; flex-direction: column;">
-          <h1 class="display title3d" style="margin: 0; font-size: 210px; line-height: 0.9;">AI Studio</h1>
-          <div class="display" style="font-size: 54px; line-height: 1; color: #2456C7; margin-top: 18px; -webkit-text-stroke: 1.5px #111; paint-order: stroke fill;">Tag 2: AI Automation</div>
-        </div>
-        <div class="display" style="position: absolute; left: 60px; top: 420px; transform: rotate(-3deg); background: #D62828; color: #FFF; border: 4px solid #111; box-shadow: 6px 6px 0 #111; padding: 8px 26px;"><div style="font-size: 46px; line-height: 1;">Insurance Edition</div></div>
-        <svg width="270" height="270" viewBox="0 0 200 200" style="position: absolute; left: 916px; top: 300px; transform: rotate(8deg);" role="img" aria-label="Fünf Drills, ein eigenes System">
-          <polygon points="${STAR}" fill="#F9D949" stroke="#111" stroke-width="4" stroke-linejoin="round"></polygon>
-          <text x="100" y="86" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="38" fill="#111">5 Drills,</text>
-          <text x="100" y="118" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="24" fill="#D62828">1 eigenes</text>
-          <text x="100" y="146" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="24" fill="#D62828">System</text>
-        </svg>
-        <div style="position: absolute; left: 64px; right: 64px; bottom: 44px; display: flex; justify-content: space-between; align-items: flex-end; border-top: 4px solid #111; padding-top: 18px;">
-          <div style="display: flex; flex-direction: column; gap: 4px;"><div style="font-size: 22px; font-weight: 700;">Johannes Hötter</div><div style="font-size: 15px; color: #5A4A2A;">AI Studio and the Future of Work · Universität St.Gallen (HSG)</div></div>
-          <div class="caption" style="box-shadow: none;">Dienstag · 08:30–18:00 Uhr</div>
-        </div>`,
-      notes: 'ZEIT: 1 Minute. SAGEN: Gestern haben wir mit Daten und Urteilen gearbeitet. Heute bekommt der Agent Werkzeuge – und wir legen fest, wo er handeln darf und wo ein Mensch entscheidet. Fünf Drills, am Ende hat jede und jeder ein eigenes kleines agentisches System gebaut. ÜBERLEITUNG: Wo genau kippt Assistenz in Wirkung? NICHT: Die vollständige Lösung vorwegnehmen.'
-    },
-    {
-      id: 'Team', type: 'Team', eyebrow: 'Das Team', title: 'Drei Tage, zwei Leute, ein Kurs.',
-      subtitle: 'Montag bis Mittwoch: wer welchen Tag führt, und wen ihr bei welcher Frage ansprecht.',
-      body: `<div class="day-team">
-        <div class="panel">${falkAvatar}<div class="caption">Mo · Tag 1 · Augmentation · Mi</div><div class="display">Prof. Dr. Falk Uebernickel</div><p>Universität St.Gallen (HSG). Gestern: Bestand verstehen, Kundenakte, Underwriting, Notizbuch, Präsentation.</p></div>
-        <div class="panel">${johannesAvatar}<div class="caption">Di · Tag 2 · Automation · Mi</div><div class="display">Johannes Hötter</div><p>Heute: Agenten, Werkzeuge (MCP) und Kontrollen an eurer eigenen Kommandozentrale.</p></div>
-      </div>${banner('Mittwoch', 'Wir beide, mit euren eigenen Fällen: Wo lassen sich die Muster im eigenen Haus verantwortbar einsetzen?')}`,
-      notes: 'ZEIT: 1 Minute. SAGEN: Kurz zu uns. Falk hat euch gestern durch den Bestand geführt – Claude als Hilfsmittel. Ich bin heute dran: Wir geben Claude Werkzeuge und legen fest, wo es handeln darf. Am Mittwoch arbeiten wir beide mit euren eigenen Fällen. Fragen zu den Drills heute an mich, Fragen zu gestern gern an Falk.'
-    },
-    {
-      id: 'Programm', type: 'Programm', eyebrow: 'Agenda · drei Tage', title: 'Drei Tage führen vom Datensatz in die eigene Firma.',
-      subtitle: 'Gestern mit Claude als Hilfsmittel, heute mit Agenten, am Mittwoch mit eurem eigenen Fall.',
-      body: `<div class="day-program">${[
-        ['Montag · Augmentation', 'Falk Uebernickel', [['10:00', 'Einstieg: Wo die KI heute steht'], ['10:30', 'Drill 0 · Arbeitsumgebung'], ['11:00', 'Drill 1 · Bestand verstehen'], ['12:15', 'Drill 2 · Die Kundenakte'], ['14:15', 'Drill 3 · Anträge prüfen'], ['15:30', 'Drill 4 · Das Notizbuch des Managers'], ['16:40', 'Drill 5 · Management-Präsentation']]],
-        ['Dienstag · Automation', 'Johannes Hötter', [['08:30', 'Input: Vom Assistenten zum Agenten'], ['10:00', 'Drill 6 · Die Kommandozentrale'], ['11:15', 'Drill 7 · Leben mit Bestand'], ['13:15', 'Drill 8 · Leben mit Freigabe'], ['14:30', 'Drill 9 · Haftpflicht: Eingriffsfenster'], ['15:45', 'Drill 10 · Vor dem Vorstand'], ['16:45', 'Whiteboard: Wo darf der Agent handeln?']], true],
-        ['Mittwoch · Eigener Fall', 'Johannes Hötter, Falk Uebernickel', [['08:30', 'Reflexion: Was nehmen wir mit?'], ['10:00', 'Case-Arbeit: Teams und Zielbild'], ['11:30', 'Case-Realisierung'], ['13:45', 'Fertigstellung der Fälle'], ['15:15', 'Rückblick, Präsentation der eigenen Fälle'], ['16:45', 'Abschluss und Q&amp;A']]]
-      ].map(([day, who, rows, today]) => `<div class="panel ${today ? 'today' : ''}"><div class="caption">${day}</div><div class="day-program-who">${who}</div>${rows.map(([time, what]) => `<div class="day-program-row"><div class="mono">${time}</div><div>${what}</div></div>`).join('')}</div>`).join('')}</div><div class="display day-today">Heute</div>`,
-      source: 'Montag: Folien von Falk Uebernickel · Dienstag: dieser Foliensatz · Mittwoch: Stundenplan · Änderungen vorbehalten',
-      notes: 'ZEIT: 1 Minute. SAGEN: Wo wir in den drei Tagen stehen. Gestern hat Claude mit euch den Bestand verstanden, eine Akte gebaut, Anträge geprüft. Heute bekommt Claude Werkzeuge in einer Software, und ihr legt fest, wo es selbst handeln darf. Morgen übertragt ihr das auf euren eigenen Fall.'
-    },
-    {
-      id: 'These', type: 'These', eyebrow: 'Von Montag zu Dienstag', full: true,
-      body: `<div class="dots" style="mask-image: radial-gradient(ellipse at 20% 80%, #000 5%, transparent 55%); -webkit-mask-image: radial-gradient(ellipse at 20% 80%, #000 5%, transparent 55%);"></div>
-        <svg width="1100" height="550" viewBox="0 0 200 200" preserveAspectRatio="none" style="position: absolute; left: 90px; top: 112px;" aria-hidden="true"><polygon points="${STAR_WIDE}" fill="#F9D949" stroke="#111" stroke-width="1.2" stroke-linejoin="round"></polygon></svg>
-        <div style="position: absolute; left: 64px; top: 258px; width: 1152px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center;">
-          <div class="display" style="font-size: 84px; line-height: 1; color: #111;">Aus einer guten Antwort</div>
-          <div class="display title3d" style="font-size: 120px; line-height: 1;">wird eine Handlung.</div>
-        </div>`,
-      notes: 'ZEIT: 3 Minuten. SAGEN: Gestern, in Falks Drills, hat Claude analysiert und vorgeschlagen – Kundensicht, Schadenfall, Underwriting blieben im Arbeitsraum. Heute, in Drill 6–10, bekommt es kontrollierte operative Fähigkeiten: Im Eingang liegt Post, ein Entwurf verlässt das Haus, eine eingeplante Antwort geht später von selbst raus. Der Unterschied ist nicht die Qualität des Textes, sondern die Wirkung außerhalb des Chats. Alles bleibt eine Übung: Die Mails sind erfunden, und nichts geht ins Netz. FRAGE: Welche Aktion würde bei Ihnen erstmals jemand anderem auffallen?'
-    },
-    {
-      id: 'Fall', type: 'Der Fall', eyebrow: 'Der Fall · Pfefferminzia', title: 'Gestern der Bestand. Heute kommt die Post.', study: true,
-      subtitle: 'Dieselbe erfundene Versicherung wie am Montag: dieselben Kundinnen, Verträge und Tarifblätter.',
-      body: `<div class="day-case">
-        <div class="panel day-story"><div class="caption mint">Die Geschichte in drei Sätzen</div>
-          <p>Seit gestern kennt ihr den Bestand der <b>Pfefferminzia</b>: wer welchen Vertrag hat, nach welcher Tarifgeneration.</p>
-          <p>Heute schreiben Kundinnen, Leistungsfälle und Schäden landen im Eingang, <b>eine Runde Post je Drill</b>.</p>
-          <p>Claude bereitet jede Antwort vor. <b>Ihr entscheidet</b>, wie sie das Haus verlässt.</p></div>
-        <div class="day-facts">${fact('1&#39;481', 'Verträge im Übungsbestand, 1&#39;000 Kundinnen und Firmen')}${fact('28', 'Tarifblätter im Wortlaut, als Beleg für jede Antwort')}${fact('2', 'Sparten, zwei Kontrollmuster: Leben mit Freigabe, Haftpflicht mit Fenster')}${fact('23', 'Werkzeuge für Claude, im Ausgangsstand keines zum Senden')}</div>
-      </div>`,
-      source: 'Alle Kundinnen, Verträge, Schäden und Mails sind erfunden. „Senden“ legt eine Datei in den Postausgang; nichts geht ins Netz.',
-      notes: 'ZEIT: 2 Minuten. SAGEN: Wir bleiben bei der Pfefferminzia. Der Bestand ist derselbe wie gestern – 1’481 Verträge, 1’000 Kundinnen und Firmen, 28 Tarifblätter. Die Kommandozentrale liest ihn, ändert ihn aber nie. Neu ist die Post: In jedem Drill holt ihr eine Runde Mails ab. Zwei Sparten zeigen zwei Kontrollmuster: Leben geht nur mit eurer Freigabe raus, Haftpflicht nach 24 Stunden von selbst, wenn niemand eingreift. Claude hat 23 Werkzeuge, im Ausgangsstand keines zum Senden.'
+      id: 'Titel', type: 'Titel', eyebrow: 'Dienstag · Tag 2 · Automation', cover: true,
+      body: `<div class="day-cover-title">VOM ASSISTENTEN<br>ZUM AGENTEN</div><div class="day-cover-sub">Wenn KI im Versicherungsprozess handelt.</div><div class="day-cover-ribbon">AI AUTOMATION · INSURANCE EDITION</div><div class="day-cover-burst"><strong>5</strong><span>DRILLS</span></div>`,
+      notes: 'ZEIT: 1 Minute. SAGEN: Gestern haben wir mit Daten und Urteilen gearbeitet. Heute bekommt der Agent Werkzeuge – und wir legen fest, wo er handeln darf und wo ein Mensch entscheidet. ÜBERLEITUNG: Wo genau kippt Assistenz in Wirkung? NICHT: Die vollständige Lösung vorwegnehmen.'
     },
     {
       id: 'Bruecke', type: 'Statement', eyebrow: 'Von Montag zu Dienstag', title: 'Aus einer guten Antwort wird eine Handlung.',
@@ -150,55 +78,47 @@
       notes: 'ZEIT: 3 Minuten. SAGEN: Gestern, in Falks Drills, hat Claude analysiert und vorgeschlagen – Kundensicht, Schadenfall, Underwriting blieben im Arbeitsraum. Heute, in Drill 6–10, bekommt es kontrollierte operative Fähigkeiten: Im Eingang liegt Post, ein Entwurf verlässt das Haus, eine eingeplante Antwort geht später von selbst raus. Der Unterschied ist nicht die Qualität des Textes, sondern die Wirkung außerhalb des Chats. Alles bleibt eine Übung: Die Mails sind erfunden, und nichts geht ins Netz. FRAGE: Welche Aktion würde bei Ihnen erstmals jemand anderem auffallen?'
     },
     {
-      id: 'Agenda', type: 'Agenda', eyebrow: 'Agenda · Dienstag', title: 'Fünf Drills führen vom Eingang zum Vorstand.',
-      subtitle: '08:30 bis 18:00 Uhr. Jeder Drill: Claude bereitet vor, ihr entscheidet, ihr baut eine Kontrolle.',
-      body: agendaColumns(
-        [['08:30', 'Input: Vom Assistenten zum Agenten', 'Vortrag'], ['10:00', 'Drill 6 · Die Kommandozentrale', 'Drill'], ['11:15', 'Drill 7 · Leben mit Bestand', 'Drill'], ['12:15', 'Mittag', 'Pause']],
-        [['13:15', 'Drill 8 · Leben mit Freigabe', 'Drill'], ['14:30', 'Drill 9 · Haftpflicht mit Eingriffsfenster', 'Drill'], ['15:45', 'Drill 10 · Vor dem Vorstand', 'Drill'], ['16:45', 'Whiteboard: Wo darf der Agent handeln?', 'Rückblick']]),
-      source: 'Zwischen den Drills 15 Minuten Puffer. Zeiten sind Richtwerte; Pausen richten sich nach dem Fortschritt der Gruppe.',
+      id: 'Agenda', type: 'Zeitplan', eyebrow: 'Der Dienstag in einem Blick', title: 'Fünf Drills. Ein System.',
+      body: timetable(''),
       notes: 'ZEIT: 2 Minuten. SAGEN: Vier 60-Minuten-Drills plus ein 45-Minuten-Drill, dazwischen 15 Minuten Puffer und die Mittagspause. Jeder Drill folgt demselben Bogen: Claude bereitet vor, ihr prüft und entscheidet, ihr baut gemeinsam eine kleine Kontrolle und belegt die Wirkung in der Kommandozentrale. Jeder Drill läuft auch ohne die Umbauten der früheren – niemand hängt hinterher. Jede Person arbeitet in ihrer eigenen Kopie. Zum Schluss 75 Minuten Whiteboard.'
     },
     {
       id: 'MCP', type: 'Grundlage', eyebrow: 'MCP in einer Minute', title: 'MCP ist der Stecker zwischen Claude und eurer Software.',
-      subtitle: 'Model Context Protocol: ein offener Standard, über den ein KI-Modell mit Software spricht.',
-      body: `<div class="day-flow"><div class="day-flow-step"><b>Claude</b><span>denkt, plant,<br>schreibt</span></div><div class="day-arrow">↔</div><div class="day-flow-step"><b>MCP</b><span>ein Stecker –<br>wie USB</span></div><div class="day-arrow">↔</div><div class="day-flow-step"><b>Software</b><span>Postfach · Bestand<br>Kalender · CRM …</span></div></div>${banner('Heute', 'Eure Kommandozentrale ist die Software mit Stecker: 23 Werkzeuge für Claude, dieselben Regeln wie für euch.')}`,
+      body: `<div class="day-flow"><div class="day-flow-step"><b>Claude</b><span>denkt, plant,<br>schreibt</span></div><div class="day-arrow">↔</div><div class="day-flow-step"><b>MCP</b><span>ein Stecker –<br>wie USB</span></div><div class="day-arrow">↔</div><div class="day-flow-step"><b>Software</b><span>Postfach · Bestand<br>Kalender · CRM …</span></div></div>`,
       notes: 'ZEIT: 3 Minuten. SAGEN: MCP heißt Model Context Protocol – ein offener Standard, über den ein KI-Modell mit Software spricht. Denkt an USB: ein Stecker, viele Geräte. Jede Software, die MCP anbietet, kann Claude Werkzeuge geben: nachschlagen, anlegen, ändern. Ohne Stecker bleibt Claude ein Chat – mit Stecker wird es ein Kollege, der im System arbeiten kann. Heute ist die Pfefferminzia-Kommandozentrale eure Software mit MCP-Stecker.'
     },
     {
       id: 'MCPWerkzeuge', type: 'Grundlage', eyebrow: 'MCP in einer Minute', title: 'Werkzeuge sind Hände. Was fehlt, kann Claude nicht.',
-      subtitle: 'Welche Werkzeuge ein Agent bekommt, ist eine Gestaltungsentscheidung – eure.',
       body: grid([
         card('Claude darf', `<p class="day-emphasis">Mails lesen · To-dos anlegen · im Bestand nachschlagen · Entwürfe schreiben · Entscheidungen vorlegen</p>`, 'mint-card'),
-        card('Claude kann nicht', `<p class="day-emphasis">Senden · Freigeben · Ablehnen · Postfach abrufen · Uhr vorspulen – das tut ihr, per Knopf.</p>`, 'red-card')
-      ]) + banner('Eure Entscheidung', 'So ist es im Ausgangsstand. Ob Claude später doch senden darf, entscheidet ihr – und baut es dann mit Claude.'),
-      notes: 'ZEIT: 2 Minuten. SAGEN: Welche Werkzeuge ein Agent bekommt, ist eine Gestaltungsentscheidung – eure. In der Kommandozentrale hat Claude 23 Werkzeuge: lesen, nachschlagen, entwerfen, vorlegen, einreichen, bremsen. Fünf Dinge fehlen im Ausgangsstand absichtlich und gibt es nur als Knopf für Menschen: Senden, Freigeben, Ablehnen, Postfach abrufen und Uhr vorspulen. Claude bereitet vor, die Wirkung löst der Mensch aus. Das ist die wichtigste Kontrolle überhaupt: nicht Vertrauen, sondern fehlende Hände. Wer will, gibt Claude in der eigenen Kopie ein neues Werkzeug, auch zum Senden: Claude baut es mit, ohne Widerrede. Dann reden wir darüber, wer jetzt die Verantwortung trägt. FRAGE: Welches Werkzeug würdet ihr einem Agenten bei euch als Erstes geben – und welches nie?'
+        card('Claude kann nicht', `<p class="day-emphasis">Senden · Freigeben · Ablehnen · Postfach abrufen · Uhr vorspulen – das tut nur ihr, per Knopf.</p>`, 'red-card')
+      ]),
+      notes: 'ZEIT: 2 Minuten. SAGEN: Welche Werkzeuge ein Agent bekommt, ist eine Gestaltungsentscheidung – eure. In der Kommandozentrale hat Claude 23 Werkzeuge: lesen, nachschlagen, entwerfen, vorlegen, einreichen, bremsen. Fünf Dinge fehlen absichtlich und gibt es nur als Knopf für Menschen: Senden, Freigeben, Ablehnen, Postfach abrufen und Uhr vorspulen. Claude bereitet vor, die Wirkung löst der Mensch aus. Das ist die wichtigste Kontrolle überhaupt: nicht Vertrauen, sondern fehlende Hände. Wer früher fertig ist, kann Claude später selbst ein neues Werkzeug geben – und entscheidet dann, welche Kontrolle dazugehört. FRAGE: Welches Werkzeug würdet ihr einem Agenten bei euch als Erstes geben – und welches nie?'
     },
     {
       id: 'LiveBeispiele', type: 'Input', eyebrow: 'Morgens · Blick nach vorn', title: 'Ich zeige, wie ich arbeite. Dann baut ihr.',
-      subtitle: 'Erst sehen, was mit Claude heute geht. Dann derselbe Arbeitsmodus am Fall der Pfefferminzia.',
       body: grid([
         card('Live-Demo', `<p class="day-emphasis">Drei eigene Anwendungen, im Browser.</p>`, 'mint-card'),
         card('Danach ihr', `<p class="day-emphasis">Eigene Kopie. Claude als Partner und Tutor.</p>`)
-      ]) + banner('Heute Abend', 'Ihr wisst, welche Aufgaben ein Agent allein erledigt, welche Planung brauchen und wo Kontrolle nötig ist.'),
+      ]),
       notes: 'ZEIT: 5 Minuten plus Live-Demo. Die eigenen Seiten live im Browser öffnen – als Möglichkeitshorizont, nicht als Pfefferminzia-Musterlösung. Überleitung: nicht die Beispiele kopieren, sondern denselben Entwicklungsmodus an Pfefferminzia lernen. Aus einem Prompt wird erst mit geprüften Szenarien und sichtbarer Wirkung Software. Heute Abend: ein Gefühl dafür, welche Aufgaben autonom laufen, welche Planung brauchen und wo Kontrolle nötig ist.'
     },
     {
       id: 'Architektur', type: 'Inhalt', eyebrow: 'Wie das System gebaut ist', title: 'Mensch und Agent nutzen dasselbe System.',
-      subtitle: 'Im Ausgangsstand nur als Knopf für Menschen: Senden · Freigeben · Ablehnen · Postfach abrufen · Uhr vorspulen.',
+      subtitle: 'Nur als Knopf für Menschen: Senden · Freigeben · Ablehnen · Postfach abrufen · Uhr vorspulen.',
       body: `<div class="day-flow">
         <div class="day-flow-step"><b>Mensch</b><span>Cockpit im Browser,<br>nur auf diesem Rechner</span></div><div class="day-arrow">↔</div>
         <div class="day-flow-step"><b>Kommandozentrale</b><span>Python-Standardbibliothek,<br>eine SQLite-Datei als Stand</span></div><div class="day-arrow">↔</div>
         <div class="day-flow-step"><b>Claude</b><span>23 Werkzeuge:<br>lesen, nachschlagen,<br>entwerfen, vorlegen</span></div>
-      </div>${banner('Eine Regel für beide', 'Was eine Regel verbietet, verbietet sie Mensch und Agent. Alles läuft auf eurem Rechner, nichts geht ins Netz.')}`,
+      </div>`,
       notes: 'ZEIT: 5 Minuten. SAGEN: Das System ist bewusst schlank gebaut: nur die Python-Standardbibliothek, keine Pakete, kein Schlüssel, kein eigenes Postfach. Der ganze Stand liegt in einer SQLite-Datei auf eurem Rechner. Das Cockpit läuft lokal im Browser (http://127.0.0.1:3006) und ist nur von diesem Rechner aus erreichbar. Claude spricht über MCP mit demselben System: 23 Werkzeuge, dieselben Regeln, dasselbe Protokoll. Die Oberfläche ist nicht die eigentliche Schnittstelle – was eine Regel verbietet, verbietet sie für Mensch und Agent. Senden, Freigeben, Ablehnen, Postfach abrufen und Uhr vorspulen gibt es absichtlich nur als Knopf für Menschen. Alle Mails sind Übungsmails; „Senden“ legt die Antwort in den Postausgang, nichts geht ins Netz. Die sechs Bausteine jedes agentischen Systems: Eingänge, Wissen, Werkzeuge, Kontrollen, Oberfläche, Protokoll. VORFÜHRUNG: Eine Mail im Eingang öffnen und Claude dieselbe Mail lesen lassen.'
     },
     {
       id: 'Belege', type: 'Inhalt', eyebrow: 'Verifizierbarkeit', title: 'Jede Aktion braucht einen sichtbaren Beleg.',
-      subtitle: 'Wir vertrauen keinem „erledigt“ im Chat, sondern prüfen den Zustand im System.',
       body: grid([
         card('Vorher', `<p class="day-emphasis">Welche Kundin? Welcher Vertrag? Welcher Tarif?</p>`),
         card('Nachher', `<p class="day-emphasis">Wer hat freigegeben, geändert, gestoppt – und wann?</p>`, 'mint-card')
-      ]) + banner('Wo ihr es seht', 'Im To-do unter „Aus dem Bestand“, im versiegelten Beleg einer Freigabe und im Protokoll.'),
+      ]),
       notes: 'ZEIT: 4 Minuten. SAGEN: Wir vertrauen keinem „erledigt“ im Chat, sondern prüfen den Zustand im System. Vor der Wirkung: Kundin, Vertrag, Tarifgeneration, Fundstelle – und wer die Aktion auslösen darf. Nach der Wirkung: welcher Status sich geändert hat, wer freigegeben, geändert oder gestoppt hat und was wann in den Postausgang ging. Demonstrieren am Protokoll.'
     },
     {
@@ -210,41 +130,16 @@
       notes: 'ZEIT: 6 Minuten. SAGEN: Das ist keine pauschale Aussage über Versicherungsprodukte. Wir üben zwei Kontrollmuster an erfundenen Fällen. Leben: Der Agent bereitet Entscheidung und Text vor, der Mensch gibt die Entscheidung frei oder lehnt sie mit Begründung ab. Haftpflicht: Nach sichtbarer Frist geht die Antwort von selbst raus; im Fenster kann der Mensch ändern oder stoppen. FRAGE: Welche Fehlerklasse fängt welches Muster ab?'
     },
     {
-      id: 'Kontrollen', type: 'Inhalt', eyebrow: 'Input · Kontrollen', title: 'Claude bereitet vor, ihr entscheidet.',
-      subtitle: 'Drei Kontrollen halten den Agenten an der Leine, und eine davon ist ein Werkzeug, das es nicht gibt.',
-      body: `<div class="day-panels">
-        <div class="panel"><div class="caption">Pflichtfreigabe · Leben</div><p>Claude legt eine Leistungsentscheidung vor. Ihr gebt sie frei oder lehnt mit Begründung ab. Ändert sie sich, braucht sie eine neue Freigabe.</p></div>
-        <div class="panel"><div class="caption">Eingriffsfenster · Haftpflicht</div><p>Die Antwort geht nach 24 Stunden von selbst raus. Bis dahin ändert oder stoppt ihr sie. Claude darf bremsen, nie beschleunigen.</p></div>
-        <div class="panel"><div class="caption">Fehlendes Werkzeug</div><p>Im Ausgangsstand kann Claude nicht senden oder freigeben. Was fehlt, ist selbst eine Kontrolle.</p></div>
-      </div><div class="bubble r day-bubble">Welche Mail in eurem Alltag dürfte ohne Freigabe raus?</div><div class="day-bubble-figure">${johannesAvatar}</div>`,
-      source: 'Gebaut wird in Drill 8 (13:15) und Drill 9 (14:30) · alle Daten erfunden, kein Rechtsrat',
-      notes: 'ZEIT: 6 Minuten. SAGEN: Das ist keine pauschale Aussage über Versicherungsprodukte. Wir üben die Kontrollmuster an erfundenen Fällen. Leben: Der Agent bereitet Entscheidung und Text vor, der Mensch gibt die Entscheidung frei oder lehnt sie mit Begründung ab – freigegeben wird die Entscheidung, nicht der Text. Haftpflicht: Nach sichtbarer Frist geht die Antwort von selbst raus; im Fenster kann der Mensch ändern oder stoppen, Claude darf nur bremsen. Und die dritte Kontrolle ist ein Werkzeug, das es im Ausgangsstand nicht gibt. FRAGE (Sprechblase): Welche Mail in eurem Alltag dürfte ohne Freigabe raus? Welche Fehlerklasse fängt welches Muster ab?'
-    },
-    {
-      id: 'Lernziele', type: 'Lernziele', eyebrow: 'Lernziele des Tages', title: 'Je Drill baut ihr eine Kontrolle in eure Software.',
-      subtitle: 'Fachlich bearbeitet ihr Post der Pfefferminzia, technisch baut ihr mit Claude an eurer Kommandozentrale.',
-      body: `<div class="day-goals"><div class="day-goals-head"><div class="caption">Drill</div><div class="caption blue">Was ihr übt</div><div class="caption mint">Was ihr baut</div></div>${[
-        ['Drill 6', 'Mail, To-do, Entwurf: Claude bereitet vor, ihr sendet', 'Das To-do hakt sich beim Senden ab'],
-        ['Drill 7', 'Bestand statt Behauptung: Kundin, Vertrag, Tarif selbst prüfen', 'Belegprüfung gegen eine falsche Tarifgeneration'],
-        ['Drill 8', 'Eine Entscheidung freigeben, eine begründet ablehnen', 'Geänderte Entscheidung braucht neue Freigabe'],
-        ['Drill 9', 'Unsortierte Mails, 24-Stunden-Fenster, Übungsuhr', 'Vorsortierung nach Sparte'],
-        ['Drill 10', 'Zahlen aus dem Protokoll statt Behauptungen', 'Eigene Kennzahl und Folien für den Vorstand']
-      ].map(([drill, what, built]) => `<div class="day-goals-row"><div class="display">${drill}</div><div>${what}</div><div>${built}</div></div>`).join('')}</div>${banner('Das Ziel des Tages', '<b>Claude erledigt Abläufe, ihr legt fest, wo es selbst handeln darf.</b> Mittwoch: euer eigener Fall.')}`,
-      notes: 'ZEIT: 2 Minuten. SAGEN: Jeder Drill hat zwei Seiten. Fachlich bearbeitet ihr Post der Pfefferminzia, technisch baut ihr mit Claude eine Kontrolle in eure eigene Kommandozentrale. Am Ende des Tages hat jede und jeder fünf selbst gebaute Kontrollen – und eine Präsentation für den Vorstand mit Zahlen, die das System selbst gezählt hat.'
-    },
-    {
       id: 'Zielbild', type: 'Inhalt', eyebrow: 'Das Zielbild', title: 'Sechs Bausteine. Fünf Etappen.',
-      subtitle: 'Jedes agentische System hat sechs Bausteine. Jeder Drill rückt einige in den Fokus.',
       body: grid([
         card('Jedes agentische System', `<p class="day-emphasis">Eingänge · Wissen · Werkzeuge · Kontrollen · Oberfläche · Protokoll</p>`),
         card('Heute', `<p><strong>6</strong> Kommandozentrale: Mensch sendet<br><strong>7</strong> Bestand: belegter Entwurf<br><strong>8</strong> Freigabe der Entscheidung<br><strong>9</strong> Vorsortierung und Eingriffsfenster<br><strong>10</strong> Vor dem Vorstand: gezählte Zahlen</p>`, 'mint-card')
-      ]) + banner('Der Kern', 'Die Kontrollregel liegt zwischen Vorschlag und Wirkung, und ihr legt sie fest.'),
+      ]),
       notes: 'ZEIT: 4 Minuten. SAGEN: Heute geht es darum, wie man ein agentisches System aufbaut. Jeder Drill rückt einige Bausteine in den Fokus: Drill 6 Eingänge, Werkzeuge und Oberfläche; Drill 7 Wissen und Kontrollen; Drill 8 Kontrollen und Oberfläche; Drill 9 Kontrollen und Protokoll; Drill 10 Protokoll und Oberfläche. Die Kontrollregel liegt zwischen Vorschlag und Wirkung. Die Kommandozentrale zeigt in jedem Drill nur, was schon dran ist; neue Mails holt ihr selbst mit „Postfach abrufen“. Jeder Drill beginnt für alle am selben Punkt – wer hängt, sagt „weiter mit Drill N“.'
     },
     {
       id: 'Arbeitsrhythmus', type: 'Inhalt', eyebrow: 'So arbeiten wir', title: 'Ihr entscheidet. Claude baut.',
-      subtitle: 'Kein Prompt-Handwerk, sondern echte Entwicklungszyklen. Claude führt im Gespräch.',
-      body: `<div class="day-flow"><div class="day-flow-step"><b>Regel</b><span>in euren Worten</span></div><div class="day-arrow">→</div><div class="day-flow-step"><b>Szenarien</b><span>was muss gelten,<br>was nie?</span></div><div class="day-arrow">→</div><div class="day-flow-step"><b>Bauen</b><span>Claude schreibt Code</span></div><div class="day-arrow">→</div><div class="day-flow-step"><b>Prüfen</b><span>selbst ausprobieren</span></div><div class="day-arrow">→</div><div class="day-flow-step"><b>Speichern</b><span>euer Stand</span></div></div>${banner('Vertrauen', 'Je mehr sinnvolle Szenarien geprüft sind, desto mehr könnt ihr dem System vertrauen: „5 von 5 Szenarien bestanden“.')}`,
+      body: `<div class="day-flow"><div class="day-flow-step"><b>Regel</b><span>in euren Worten</span></div><div class="day-arrow">→</div><div class="day-flow-step"><b>Szenarien</b><span>was muss gelten,<br>was nie?</span></div><div class="day-arrow">→</div><div class="day-flow-step"><b>Bauen</b><span>Claude schreibt Code</span></div><div class="day-arrow">→</div><div class="day-flow-step"><b>Prüfen</b><span>selbst ausprobieren</span></div><div class="day-arrow">→</div><div class="day-flow-step"><b>Speichern</b><span>euer Stand</span></div></div>`,
       notes: 'ZEIT: 3 Minuten. SAGEN: Nicht vier Prompts, sondern echte Entwicklungszyklen. Claude führt im Gespräch, in kleinen Schritten, und fragt vor dem Bauen nach eurer Regel: Was muss funktionieren, was darf nie passieren? Ihr ergänzt mindestens ein eigenes Szenario. Dann baut Claude, meldet zum Beispiel „5 von 5 Szenarien bestanden“, und ihr probiert es selbst in der Kommandozentrale aus. Änderungen am Programm gelten sofort; niemand muss etwas neu starten. Ihr bestimmt das Tempo; wer früher fertig ist, baut die eigene Kommandozentrale aus. Die Grenzen bleiben für alle gleich.'
     },
     {
@@ -254,27 +149,24 @@
     },
     {
       id: 'Mitnehmen', type: 'Ziel', eyebrow: 'Was ihr mitnehmt', title: 'Heute: machen. Mittwoch: euer Haus.',
-      subtitle: 'Wenn es klappt, wisst ihr heute Abend aus eigener Hand, wie sich agentisches Arbeiten anfühlt.',
       body: grid([
         card('Ihr nehmt mit', `<p class="day-emphasis">Eine Arbeitsweise – nicht nur eine Software.</p>`, 'mint-card'),
         card('Heute geparkt', `<p class="day-emphasis">Organisation, Recht, Rollen – Whiteboard und Mittwoch.</p>`)
-      ]) + banner('Mittwoch', 'Ihr übertragt die Muster auf euren eigenen Fall, mit Zielbild und nächstem Schritt.'),
+      ]),
       notes: 'ZEIT: 1 Minute. SAGEN: Wenn es klappt, geht ihr heute Abend mit einem Gefühl dafür raus, wie sich stark agentisches Arbeiten anfühlt – weil ihr es selbst gemacht habt. Im Unternehmen hängen daran viele organisatorische Fragen. Die sind echt und wichtig. Heute ist Machen; die Organisation holen wir uns am Whiteboard und am Mittwoch mit euren eigenen Fällen.'
     },
     {
       id: 'Lernkonzept', type: 'Ziel', eyebrow: 'So lernen wir heute', title: 'Claude führt euch. Ich bin immer da.',
-      subtitle: 'Ihr bestimmt das Tempo. Niemand hängt hinterher.',
       body: grid([
         card('Claude ist euer Tutor', `<p class="day-emphasis">Kennt den Drill, führt im Gespräch – und fragt nach eurer Meinung.</p>`, 'mint-card'),
         card('Schneller?', `<p class="day-emphasis">Baut die Software nach euren Ideen weiter.</p>`),
         card('Länger?', `<p class="day-emphasis">Jeder Drill beginnt für alle am selben Punkt.</p>`, 'red-card')
-      ], 'three') + banner('Ich bin da', 'Fragt, winkt, ruft: Ich laufe rum. Und Claude erklärt jeden Schritt, so oft ihr wollt.'),
+      ], 'three'),
       notes: 'ZEIT: 2 Minuten. SAGEN: Wir haben dafür ein eigenes Lernkonzept überlegt. Jeder Drill ist Claude-getrieben: Claude führt euch im Gespräch, in kleinen Schritten, und ihr könnt jederzeit fragen. Ihr bestimmt das Tempo. Wer schneller ist, kann mehr machen, als der Drill vorgibt – die Software nach eigenen Ideen weiterbauen. Wer länger braucht: Jeder Drill läuft auch ohne die Umbauten der früheren. Niemand muss Sorge haben, hinterherzuhängen – „weiter mit Drill N“ genügt, und eure Arbeit geht nicht verloren. Und ich bin jederzeit da – fragt, winkt, ruft. Wir hoffen, dass euch das Konzept gefällt und ihr richtig viel mitnehmt.'
     },
     {
       id: 'DrillRhythmus', type: 'Ziel', eyebrow: 'Jeder Drill', title: 'Immer derselbe Rhythmus.',
-      subtitle: 'Alle fünf Drills laufen gleich ab, damit ihr euch auf den Inhalt konzentrieren könnt.',
-      body: `<div class="day-flow"><div class="day-flow-step"><b>Input</b><span>5 Minuten:<br>worum es geht</span></div><div class="day-arrow">→</div><div class="day-flow-step"><b>Start</b><span>ich zeige vorne,<br>wie ihr loslegt</span></div><div class="day-arrow">→</div><div class="day-flow-step"><b>Ihr seid dran</b><span>mit Claude,<br>in eurem Tempo</span></div><div class="day-arrow">→</div><div class="day-flow-step"><b>Rückblick</b><span>was wir gebaut<br>und gelernt haben</span></div></div>${banner('Und jetzt', 'Drill 6: Die Kommandozentrale.')}`,
+      body: `<div class="day-flow"><div class="day-flow-step"><b>Input</b><span>5 Minuten:<br>worum es geht</span></div><div class="day-arrow">→</div><div class="day-flow-step"><b>Start</b><span>ich zeige vorne,<br>wie ihr loslegt</span></div><div class="day-arrow">→</div><div class="day-flow-step"><b>Ihr seid dran</b><span>mit Claude,<br>in eurem Tempo</span></div><div class="day-arrow">→</div><div class="day-flow-step"><b>Rückblick</b><span>was wir gebaut<br>und gelernt haben</span></div></div>`,
       notes: 'ZEIT: 1 Minute. SAGEN: Jeder Drill beginnt mit einem kurzen Input, was wir diesmal machen. Dann zeige ich vorne, was ihr tun müsst, um zu starten. Dann seid ihr dran. Am Ende machen wir einen kurzen Rückblick. Ihr könnt jederzeit Fragen stellen. ÜBERLEITUNG: Und jetzt: Drill 6.'
     },
     {
@@ -393,10 +285,10 @@
     {
       id: 'Tempo', type: 'Inhalt', eyebrow: 'Euer Tempo', title: 'Schneller? Ausbauen. Hängst du? Halt.',
       body: grid([
-        card('Schneller', `<p class="day-emphasis">Die eigene Kommandozentrale erweitern – sagt Claude, was ihr wollt.</p>`, 'mint-card'),
+        card('Schneller', `<p class="day-emphasis">Die eigene Kommandozentrale erweitern – erst Steckbrief, dann bauen.</p>`, 'mint-card'),
         card('Mehr Unterstützung', `<p class="day-emphasis">Claude zeigt den nächsten Schritt. Ich helfe. Der nächste Drill beginnt für alle neu.</p>`, 'red-card')
       ]),
-      notes: 'ZEIT: 2 Minuten. SAGEN: Ausbauen ist ein Angebot nach dem Nachweis – kein Pflichtprogramm und kein Vorgriff auf den nächsten Drill. Ihr sagt Claude, was ihr anders oder zusätzlich wollt; Claude klärt es im Gespräch und baut es mit euch. Auch ein Werkzeug mit Außenwirkung, etwa Senden, ist erlaubt: Claude baut es mit, und wir reden danach darüber, wer jetzt die Verantwortung trägt. Buddys stellen Fragen, übernehmen nicht Tastatur oder Freigabe. Ist das Guthaben aufgebraucht: Drill-Karte, Browser und Buddy-Modus (zu zweit an einem Gerät); nie Konten teilen.'
+      notes: 'ZEIT: 2 Minuten. SAGEN: Ausbauen ist ein Angebot nach dem Nachweis – kein Pflichtprogramm und kein Vorgriff auf den nächsten Drill. Den Steckbrief schreibt Claude mit euch, bevor gebaut wird. Wer ein Werkzeug mit Außenwirkung baut, etwa Senden, legt vorher die Kontrolle fest. Buddys stellen Fragen, übernehmen nicht Tastatur oder Freigabe. Ist das Guthaben aufgebraucht: Drill-Karte, Browser und Buddy-Modus (zu zweit an einem Gerät); nie Konten teilen.'
     },
     {
       id: 'Whiteboard', type: 'Schluss', eyebrow: '16:45 · Laptops zu', title: 'Wo darf der Agent handeln?',
@@ -552,8 +444,8 @@
 
   // Welche Folien zu welchem Deck gehören (index.html?deck=…). Ohne Angabe: gesamt.
   const deckIds = {
-    gesamt: ['Titel', 'Team', 'Programm', 'Agenda', 'ZielVorstand', 'These', 'Fall', 'MCP', 'MCPWerkzeuge', 'Lernkonzept', 'LiveBeispiele', 'Kontrollen', 'Lernziele', 'Arbeitsrhythmus', 'Tempo', 'Whiteboard', 'Contract'],
-    input: ['Titel', 'Team', 'Programm', 'Agenda', 'These', 'Fall', 'MCP', 'MCPWerkzeuge', 'LiveBeispiele', 'Architektur', 'Belege', 'Kontrollen', 'Zielbild', 'Lernziele', 'Arbeitsrhythmus', 'ZielVorstand', 'Mitnehmen', 'Lernkonzept', 'DrillRhythmus'],
+    gesamt: ['Titel', 'ZielVorstand', 'Bruecke', 'Agenda', 'MCP', 'MCPWerkzeuge', 'Lernkonzept', 'LiveBeispiele', 'Kontrollmuster', 'Zielbild', 'Arbeitsrhythmus', 'Tempo', 'Whiteboard', 'Contract'],
+    input: ['Titel', 'Bruecke', 'Agenda', 'MCP', 'MCPWerkzeuge', 'LiveBeispiele', 'Architektur', 'Belege', 'Kontrollmuster', 'Zielbild', 'Arbeitsrhythmus', 'ZielVorstand', 'Mitnehmen', 'Lernkonzept', 'DrillRhythmus'],
     'drill-06': ['Drill6Start', 'Zeitplan-drill-06', 'Drill6Los', 'Drill6Cockpit', 'Drill6Auftrag', 'Aufholen', 'Reserve6', 'ReserveZusatzmails', 'ReserveImmer'],
     'drill-07': ['Drill7Start', 'Zeitplan-drill-07', 'Rueckblick6', 'Drill7Kontext', 'Drill7Auftrag', 'Aufholen', 'Reserve7', 'ReserveZusatzmails', 'ReserveImmer'],
     'drill-08': ['Drill8Start', 'Zeitplan-drill-08', 'Rueckblick7', 'Drill8Review', 'Drill8Auftrag', 'Aufholen', 'Reserve8', 'Reserve8Freigabe', 'ReserveZusatzmails', 'ReserveImmer'],
@@ -574,26 +466,18 @@
     .map(id => allSlides.find(slide => slide.id === id))
     .filter(Boolean);
   document.title = `Pfefferminzia · ${deckName === 'agentisch' ? 'Agentisch arbeiten' : deckName === 'gesamt' || !deckIds[deckName] ? 'Gesamtkontext' : deckName}`;
-  // Fußzeile wie in Falks Folien für Montag («AI Studio · Tag 1 · Augmentation · Falk Uebernickel»).
   const footerLabel = deckName === 'agentisch'
     ? 'Arbeiten in agentischen Teams · Johannes Hötter'
-    : deckName === 'mittwoch'
-      ? 'AI Studio · Tag 3 · Eigener Fall · Johannes Hötter, Falk Uebernickel'
-      : 'AI Studio · Tag 2 · Automation · Johannes Hötter';
-  // Zurück zur Startseite mit allen Decks (wie «← Übersicht Tag 1» bei Falk); im PDF ausgeblendet.
-  const homeLink = '<a class="day-home" href="decks.html">← Übersicht Tag 2</a>';
+    : 'AI Studio and the Future of Work · Insurance Edition · Johannes Hötter';
 
   function render(slide, index) {
     const bubbleText = slide.avatarBubble || (slide.id === 'AgentischTitel' ? 'Hi, ich bin Johannes.' : slide.study ? 'Nur dieser Drill. Versprochen.' : '');
     const avatar = johannesAvatar && (slide.cover || slide.avatar || slide.id.endsWith('Start') || slide.id === 'AgentischBruecke')
       ? `<div class="day-avatar-sticker ${slide.cover ? 'cover' : ''}">${johannesAvatar}${bubbleText ? `<div class="day-avatar-bubble">${bubbleText}</div>` : ''}</div>`
       : '';
-    const head = `<div class="day-head"><div class="caption ${slide.study ? 'mint' : ''}">${slide.eyebrow}</div><img class="day-logo" src="${logo}" alt="Universität St.Gallen · Executive School"></div>`;
-    const foot = slide.noFoot ? (deckName === 'agentisch' ? '' : homeLink) : `<div class="foot"><div>${footerLabel}</div><div>${slide.type} · <b>${String(index + 1).padStart(2, '0')} / ${selectedSlides.length}</b></div></div>${deckName === 'agentisch' ? '' : homeLink}`;
-    // full: die Folie gestaltet die ganze Fläche selbst (Titel, These); cover: alte Titelfolie mit Figur.
-    const frame = slide.full || slide.cover
-      ? `<div class="day-frame">${head}${slide.body}${avatar}${foot}</div>`
-      : `<div class="day-frame ${slide.visual ? 'visual' : ''}">${slide.study ? '<div class="day-stripe"></div>' : ''}${head}<div class="day-heading ${slide.tight ? 'tight' : ''}"><h2>${slide.title}</h2>${slide.subtitle ? `<p>${slide.subtitle}</p>` : ''}</div><div class="day-content">${slide.body}</div>${avatar}${slide.source ? `<div class="day-source">${slide.source}</div>` : ''}${foot}</div>`;
+    const frame = slide.cover
+      ? `<div class="day-frame"><div class="day-head"><div class="caption">${slide.eyebrow}</div><img class="day-logo" src="${logo}" alt="Universität St.Gallen"></div>${slide.body}${avatar}<div class="day-foot"><div>${footerLabel}</div><div>${slide.type} · <strong>${String(index + 1).padStart(2, '0')} / ${selectedSlides.length}</strong></div></div></div>`
+      : `<div class="day-frame ${slide.visual ? 'visual' : ''}">${slide.study ? '<div class="day-stripe"></div>' : ''}<div class="day-head"><div class="caption ${slide.study ? 'mint' : ''}">${slide.eyebrow}</div><img class="day-logo" src="${logo}" alt="Universität St.Gallen"></div><div class="day-heading ${slide.tight ? 'tight' : ''}"><h2>${slide.title}</h2>${slide.subtitle ? `<p>${slide.subtitle}</p>` : ''}</div><div class="day-content">${slide.body}</div>${avatar}${slide.source ? `<div class="day-source">${slide.source}</div>` : ''}<div class="day-foot"><div>${footerLabel}</div><div>${slide.type} · <strong>${String(index + 1).padStart(2, '0')} / ${selectedSlides.length}</strong></div></div></div>`;
     return `<section data-id="${slide.id}">${frame}<aside class="notes"><p>${slide.notes}</p></aside></section>`;
   }
 

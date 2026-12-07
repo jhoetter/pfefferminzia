@@ -12,8 +12,8 @@ Ein Deck lässt sich auch direkt aufrufen: `index.html?deck=<Name>`.
 
 | Deck | Wann | Folien |
 | --- | --- | --- |
-| `gesamt` (ohne Angabe) | Vor- und Nacharbeit | 17 |
-| `input` | 08:30 Vom Assistenten zum Agenten | 19 |
+| `gesamt` (ohne Angabe) | Vor- und Nacharbeit | 14 |
+| `input` | 08:30 Vom Assistenten zum Agenten | 15 |
 | `drill-06` | 10:00 Die Kommandozentrale | 9 |
 | `drill-07` | 11:15 Leben mit Bestand | 9 |
 | `drill-08` | 13:15 Leben mit Freigabe | 10 |
@@ -34,7 +34,7 @@ Ein Deck lässt sich auch direkt aufrufen: `index.html?deck=<Name>`.
 | Datei | Inhalt |
 | --- | --- |
 | `decks.html` | Startseite mit einer Karte je Deck |
-| `index.html` | Nur die Hülle: reveal.js 5.2.0, Schriften, Grundgestaltung „Golden Age“, Logo und Comicfiguren (Johannes, Falk) |
+| `index.html` | Nur die Hülle: reveal.js 5.2.0, Schriften, Grundgestaltung „Golden Age“, Logo und Comicfigur |
 | `dienstag.js` | **Alle Inhalte:** Folientexte, Sprechernotizen, Tagesplan, Feinpläne, Zuordnung der Folien zu den Decks |
 | `dienstag.css` | Aussehen der Folienbausteine (Karten, Ablauf, Zeitplan, Aufgabenliste, Screenshot) |
 | `agentisch.js` | Inhalte des separaten Vortrags; seine Bilder liegen in `assets/agentisch/` |
@@ -46,7 +46,7 @@ Alles steht in `dienstag.js`:
 
 - **`slides`**: eine Folie je Eintrag. `title` und `subtitle` stehen je in einer Zeile und brechen nicht um; ein
   Titel verträgt etwa 60 Zeichen, mit `tight: true` (kleinere Schrift) etwas mehr. `body` ist der Folieninhalt aus
-  den Bausteinen oben in der Datei (`card`, `grid`, `prompt`, `taskBoard`, `shot`, `banner`, `agendaColumns`, `fact`), `notes` der Sprechertext.
+  den Bausteinen oben in der Datei (`card`, `grid`, `prompt`, `taskBoard`, `shot`), `notes` der Sprechertext.
 - **`DAY`** und **`PLAN`**: der Tagesplan und der Feinplan je Drill (Folie „Der Tag – und diese Stunde“). Die Zeilen
   im Feinplan bleiben unter etwa 30 Zeichen.
 - **`deckIds`**: welche Folien in welchem Deck stehen, in dieser Reihenfolge. Eine neue Folie erscheint erst, wenn
@@ -69,10 +69,6 @@ Ausschnitt zuschneiden, der zählt, und als PNG mit Farbpalette speichern. Alle 
 - Die Folien sind aus dem früheren Durchlauf übernommen (Repository `pfefferminzia-archive`) und auf den Stand von
   `CLAUDE.md` und `docs/DRILL_CARDS.md` gebracht: Übungsmails statt echter Post, Start über Claude ohne Schlüssel und
   ohne eigenes Postfach, jeder Drill beginnt für alle am selben Punkt, Drill 10 ist die Präsentation vor dem Vorstand.
-- Gestaltung wie Falks Folien für Montag (`tag1/folien/`) und der Foliensatz für Dr. Sthamer: Titel „AI Studio“ mit
-  Stern, Team, Programm der drei Tage mit Marke „Heute“, Tagesplan mit Marken (Vortrag, Drill, Pause, Rückblick),
-  Lernziele als Tabelle, These im Stern, Kontrollen mit Sprechblase, grünes Band für die Pointe, Fußzeile
-  „AI Studio · Tag 2 · Automation“ und der Verweis „← Übersicht Tag 2“ oben links.
 - Die Folien nennen bewusst weder Kalenderdatum noch Ort; die Uhrzeiten folgen der Agenda.
 - Das Logo der Universität St.Gallen ist in `index.html` eingebettet und gehört zum Kurs dort. Für einen anderen
   Rahmen das Bild im Abschnitt „Vorrat“ von `index.html` ersetzen; `dienstag.js` übernimmt es von dort.
