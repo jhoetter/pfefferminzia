@@ -215,12 +215,13 @@
     {
       id: 'AgentischStartHeute', type: 'Inhalt', eyebrow: 'Jetzt seid ihr dran',
       title: 'So startet ihr heute: zwei Schritte in der Claude-App.',
-      subtitle: 'Der Ordner pfefferminzia liegt seit gestern bei euch. Heute holt Claude nur den neuen Stand.',
+      subtitle: 'Den Ordner pfefferminzia von gestern nicht löschen: Claude holt nur das Neue, eure Ergebnisse bleiben.',
       body: `<div class="day-grid two">
-        <div class="day-card mint-card"><span class="day-kicker">Schritt 1 · neue Code-Sitzung im Ordner pfefferminzia</span><h3>Stand holen</h3><p class="day-emphasis">„Hol den neuesten Stand und starte die Kommandozentrale. Ich bin in Drill 6.“</p><p class="day-small">Vorher unter dem Eingabefeld das Häkchen bei <strong>Worktree</strong> entfernen, Modus <strong>Auto</strong>.</p></div>
-        <div class="day-card"><span class="day-kicker">Schritt 2 · noch eine neue Code-Sitzung im Ordner</span><h3>Loslegen</h3><p class="day-emphasis">„Weiter mit Drill 6.“</p><p class="day-small">Wieder ohne Häkchen bei <strong>Worktree</strong>. Fragt die App nach Vertrauen: zweimal Ja.</p></div>
+        <div class="day-card mint-card"><span class="day-kicker">Schritt 1 · neue Sitzung im Ordner pfefferminzia</span><h3>Stand holen</h3><p class="day-emphasis">„Hol mit git pull den neuesten Stand und starte die Kommandozentrale. Ich bin in Drill 6.“</p><p class="day-small">Den Ordner <strong>pfefferminzia</strong> wählen, nicht tag1 darin. Häkchen bei <strong>Worktree</strong> weg, Modus <strong>Auto</strong>. Fragt die App nach Vertrauen: Ja.</p></div>
+        <div class="day-card"><span class="day-kicker">Schritt 2 · noch eine neue Sitzung, gleicher Ordner</span><h3>Loslegen</h3><p class="day-emphasis">„Weiter mit Drill 6.“</p><p class="day-small">Erst in dieser Sitzung hat Claude seine Werkzeuge. Wieder ohne <strong>Worktree</strong>; fragt die App nach Vertrauen: Ja.</p></div>
       </div>`,
-      notes: 'Schritt 1 holt den neuen Stand und richtet die Werkzeuge ein; die erscheinen erst in einer neuen Sitzung, deshalb Schritt 2. Rechts unter Umgebung darf kein Worktree stehen. Wer gestern nicht da war: in Schritt 1 eine Sitzung im Benutzerordner und „Klone https://github.com/jhoetter/pfefferminzia in den Ordner pfefferminzia in meinem Benutzerordner und starte die Kommandozentrale. Ich bin in Drill 6.“ Danach weiter mit Schritt 2. Drill 6 beginnt um 10:00.'
+      source: 'Gestern nicht dabei? Schritt 1 in einer Sitzung im Benutzerordner: „Klone https://github.com/jhoetter/pfefferminzia in den Ordner pfefferminzia in meinem Benutzerordner und starte die Kommandozentrale. Ich bin in Drill 6.“ Dann Schritt 2.',
+      notes: 'Nichts löschen, nicht neu klonen: Gestern lag die Sitzung im Unterordner tag1, heute im Ordner pfefferminzia darüber. Claude holt in Schritt 1 den neuen Stand mit git pull; blockieren eigene Änderungen von gestern, legt Claude sie beiseite und holt sie danach zurück (tag1/meine-ergebnisse bleibt ohnehin unberührt). Dann richtet Claude die Kommandozentrale ein und startet sie. Die Werkzeuge erscheinen erst in einer neuen Sitzung, deshalb Schritt 2. Rechts unter Umgebung darf kein Worktree stehen; in einer Nebenkopie hält Claude an und sagt das. Drill 6 beginnt um 10:00.'
     }
   ];
 })();
