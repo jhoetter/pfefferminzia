@@ -66,7 +66,7 @@
   const slides = [
     {
       id: 'Titel', type: 'Titel', eyebrow: 'Dienstag · Tag 2 · Automation', cover: true,
-      body: `<div class="day-cover-title">VOM ASSISTENTEN<br>ZUM AGENTEN</div><div class="day-cover-sub">Wenn KI im Versicherungsprozess handelt.</div><div class="day-cover-ribbon">AI AUTOMATION · INSURANCE EDITION</div><div class="day-cover-burst"><strong>5</strong><span>DRILLS</span></div>`,
+      body: `<div class="day-cover-title">VOM ASSISTENTEN<br>ZUM AGENTEN</div><div class="day-cover-sub">Wenn KI im Versicherungsprozess handelt.</div><div class="day-cover-ribbon">AI AUTOMATION · GENERAL EDITION</div><div class="day-cover-burst"><strong>5</strong><span>DRILLS</span></div>`,
       notes: 'ZEIT: 1 Minute. SAGEN: Gestern haben wir mit Daten und Urteilen gearbeitet. Heute bekommt der Agent Werkzeuge – und wir legen fest, wo er handeln darf und wo ein Mensch entscheidet. ÜBERLEITUNG: Wo genau kippt Assistenz in Wirkung? NICHT: Die vollständige Lösung vorwegnehmen.'
     },
     {
@@ -465,10 +465,10 @@
     .filter(id => !handout || !(id.startsWith('Reserve') || id.startsWith('Anhang')))
     .map(id => allSlides.find(slide => slide.id === id))
     .filter(Boolean);
-  document.title = deckName === 'agentisch' ? 'AI Studio HSG · Jede Aufgabe zuerst agentisch' : `Pfefferminzia · ${deckName === 'gesamt' || !deckIds[deckName] ? 'Gesamtkontext' : deckName}`;
+  document.title = deckName === 'agentisch' ? 'AI Studio and the Future of Work · Jede Aufgabe zuerst agentisch' : `Pfefferminzia · ${deckName === 'gesamt' || !deckIds[deckName] ? 'Gesamtkontext' : deckName}`;
   const footerLabel = deckName === 'agentisch'
-    ? 'Jede Aufgabe zuerst agentisch · Johannes Hötter · AI Studio HSG · Di 08.12.2026'
-    : 'AI Studio and the Future of Work · Insurance Edition · Johannes Hötter';
+    ? 'Jede Aufgabe zuerst agentisch · Johannes Hötter · AI Studio and the Future of Work · Di 08.12.2026'
+    : 'AI Studio and the Future of Work · Johannes Hötter';
 
   function render(slide, index) {
     const bubbleText = slide.avatarBubble || (slide.id === 'AgentischTitel' ? 'Hi, ich bin Johannes.' : slide.study ? 'Nur dieser Drill. Versprochen.' : '');
